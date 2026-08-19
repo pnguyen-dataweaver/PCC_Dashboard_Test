@@ -1,0 +1,134 @@
+table DimDate
+	lineageTag: ad425315-483e-4807-b037-df7f0b771bb5
+
+	measure 'Last Refresh Date' = CALCULATE(MAX(DimDate[Date]), ALL(DimDate))
+		formatString: mm/dd/yyyy
+		lineageTag: 76847c0b-f759-4ec2-b992-341fff0f1a01
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Date
+		formatString: mm/dd/yyyy
+		lineageTag: ee5f824a-c550-40de-a33e-4e5c1ddca203
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: dde7d327-0429-4c33-b4bd-df469b032f31
+			defaultHierarchy: LocalDateTable_1966b700-3a0f-49a2-a335-45a09c475daf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column MonthYear = FORMAT([Date],"MMM YYYY")
+		lineageTag: f9eadfd6-8d36-4f25-a195-d0cf1df50eb9
+		summarizeBy: none
+		sortByColumn: MonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & FORMAT([Date], "Q ") & YEAR(DimDate[Date])
+		lineageTag: db849d94-a1df-4b7a-995d-b7e0371df226
+		summarizeBy: none
+		sortByColumn: QuarterSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YTD_Flag = IF(YEAR([Date])=YEAR(TODAY()) && [Date] <= TODAY(), 1, 0)
+		formatString: 0
+		lineageTag: bf2bddc0-2d07-4f04-b556-c55b46bf5cb9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YTD =
+			
+			var thisyearlabel = FORMAT(EOMONTH(MAX(Calls_Chat_DGA[Date]), 0), "MMM YYYY") & " (YTD)"
+			var prevyearlabel = "Dec " & YEAR(MAX(Calls_Chat_DGA[Date]))-1 & " (YTD)"
+			RETURN
+			IF(YEAR([Date])=YEAR(MAX(Calls_Chat_DGA[Date])) && [Date] <= EOMONTH(MAX(Calls_Chat_DGA[Date]),0), thisyearlabel, prevyearlabel)
+		lineageTag: 88204598-044e-4149-b01b-2377bf9fad8d
+		summarizeBy: none
+		sortByColumn: YTD_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthSort = DimDate[Year] * 12 + MONTH(DimDate[Date])  //YEAR([Date])&FORMAT([Date],"MM")
+		formatString: 0
+		lineageTag: 1ab2ff1d-f980-4863-aff3-5cdfb3e0410a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterSort = DimDate[Year] * 4  + QUARTER(DimDate[Date]) //YEAR(DimDate[Date])&"Q" & FORMAT([Date], "Q")
+		formatString: 0
+		lineageTag: 155dd445-8c05-4275-97fb-d4a0d3f1ab8c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Top Month Selector' =
+			
+			VAR _maxMonth =
+			    CALCULATE (MAX(DimDate[Date]), ALL(DimDate))
+			RETURN
+			IF (
+			    DimDate[Date] = _maxMonth,
+			    FORMAT ( 'DimDate'[Date], "MMMM yy" ),
+			    DimDate[MonthYear]
+			)
+		lineageTag: 1f52ec56-007a-4b1b-a407-711cdae36b7e
+		summarizeBy: none
+		sortByColumn: MonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(DimDate[Date])
+		formatString: 0
+		lineageTag: 262911df-497f-45bc-a45e-e07648a5ca66
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear_axis = FORMAT([Date],"MMM YYYY")
+		lineageTag: fd1ba67e-7553-41e6-b667-a7c7addfa87b
+		summarizeBy: none
+		sortByColumn: MonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YTD_Sort =
+			
+			var max_year = YEAR(CALCULATE(MAX(Calls_Chat_DGA[Date]),ALL(Calls_Chat_DGA)))
+			RETURN
+			IF(DimDate[Date].[Year]=max_year,1,0)
+		formatString: 0
+		lineageTag: d339dda2-9ba7-4784-a69d-a02175f0b589
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_13M_window =
+			
+			VAR MaxFactDate = CALCULATE(MAX(Calls_Chat_DGA[Date]), ALL(Calls_Chat_DGA))
+			VAR EndDate =  EOMONTH ( MaxFactDate, 0 )
+			VAR StartDate =  DATE(YEAR(EndDate), MONTH(EndDate) - 13, 1 )
+			RETURN
+			IF(DimDate[Date] >= StartDate && DimDate[Date] <= EndDate, 1, 0)
+		formatString: 0
+		lineageTag: 972abe43-af8c-486b-876e-67ebfeb4e41f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = CALENDAR(MIN(Branch[DATE]),MAX(Branch[DATE]))
+
+	annotation PBI_Id = 4180e3cef0514c42b81c57a95b0e26ac
+

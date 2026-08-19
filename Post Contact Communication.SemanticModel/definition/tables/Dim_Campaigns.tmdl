@@ -1,0 +1,127 @@
+table Dim_Campaigns
+	lineageTag: 7f3c1ac1-8b58-4058-b5b6-4318eec2e64d
+
+	column is_active
+		dataType: string
+		lineageTag: acd48453-64d6-45a3-a752-a2bf447112c2
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interaction_Type
+		dataType: string
+		lineageTag: 2d80c3cd-6296-4043-8a1c-72675dc2bd18
+		summarizeBy: none
+		sourceColumn: Interaction_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campaign_Type
+		dataType: string
+		lineageTag: 2c52ff4f-3dd4-475e-ba8b-60a6225f0de3
+		summarizeBy: none
+		sourceColumn: Campaign_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_campaign
+		dataType: string
+		lineageTag: a32ddc48-3f78-4312-ba60-7c3419e768ac
+		summarizeBy: none
+		sourceColumn: branch_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_marketing_title
+		dataType: string
+		lineageTag: 81b3575c-176d-43d4-9d56-bdfe44db7476
+		summarizeBy: none
+		sourceColumn: branch_marketing_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column clickstream_campaign
+		dataType: string
+		lineageTag: 811d1a43-2513-4583-bffe-7696e3fec8d1
+		summarizeBy: none
+		sourceColumn: clickstream_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_join_key
+		dataType: string
+		lineageTag: 20c763e3-5cec-4420-ba3a-0328437ba2a0
+		summarizeBy: none
+		sourceColumn: branch_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column pcc_join_key
+		dataType: string
+		lineageTag: e6e53ae5-0c7d-44f6-a016-d77761712d39
+		summarizeBy: none
+		sourceColumn: pcc_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column digital_join_key
+		dataType: string
+		lineageTag: eb4a04c2-e80f-4461-bd62-fc8759d92c3f
+		summarizeBy: none
+		sourceColumn: digital_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column pcc_campaign
+		dataType: string
+		lineageTag: 4faf62b9-647a-4eb6-abd3-8765bbaac6d6
+		summarizeBy: none
+		sourceColumn: pcc_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column initiator
+		dataType: string
+		lineageTag: e28b9307-3b43-466b-a2a1-5d8086cc3eb3
+		summarizeBy: none
+		sourceColumn: initiator
+
+		annotation SummarizationSetBy = Automatic
+
+	column lob
+		dataType: string
+		lineageTag: 179825fd-d457-417f-b0bc-832c7251ea33
+		summarizeBy: none
+		sourceColumn: lob
+
+		annotation SummarizationSetBy = Automatic
+
+	column cta_intent
+		dataType: string
+		lineageTag: 7b2c668d-9112-4ff0-9afe-eb57fd082332
+		summarizeBy: none
+		sourceColumn: cta_intent
+
+		annotation SummarizationSetBy = Automatic
+
+	column cta_goal
+		dataType: string
+		lineageTag: 7fb5e360-9c51-46dd-a0f6-ed8d2f3dddc9
+		summarizeBy: none
+		sourceColumn: cta_goal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Campaigns = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/404659da99975444", [Catalog="prod_onepaas_uhcx_raw", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="prod_onepaas_uhcx_raw",Kind="Database"]}[Data], "select *,#(lf)COALESCE(LOWER(CONCAT(branch_campaign, '_', Interaction_Type)), CONCAT(Campaign_Type, '_', Interaction_Type)) AS branch_join_key,#(lf)LOWER(CONCAT(lob, '_', pcc_campaign, '_', Interaction_Type))pcc_join_key,#(lf)LOWER(CONCAT(clickstream_campaign, '_', Interaction_Type))digital_join_key#(lf)from dev_onepaas_uhcx_datamart.usr_data_weavers_global.PCC_CAMPAIGN_DIMENSION#(lf)where Campaign_Type is not null", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

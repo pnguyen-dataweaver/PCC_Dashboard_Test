@@ -1,0 +1,63 @@
+table PCC_Channel
+	lineageTag: f4df1bbd-bfc9-4613-92e7-65ed9a0d1dee
+
+	measure 'Channel Title' =
+			
+			var selection = SELECTEDVALUE(PCC_Channel[Channel])
+			RETURN
+			SWITCH(selection,
+			"Call","Total Calls",
+			"Chat","Total Chats",
+			"Total Calls/Chats")
+		lineageTag: 45cb8049-ae35-4ec0-8442-2657e285e7fc
+
+		changedProperty = IsHidden
+
+	measure 'Channel Title sent' =
+			
+			var selection = SELECTEDVALUE(PCC_Channel[Channel])
+			RETURN
+			SWITCH(selection,
+			"Call","Calls w/Comms sent",
+			"Chat","Chats w/Comms sent",
+			"Calls/Chats w/Comms Sent")
+		lineageTag: 445c9059-5998-4a74-be69-f038e188df88
+
+		changedProperty = IsHidden
+
+	measure 'Channel Title %' =
+			
+			var selection = SELECTEDVALUE(PCC_Channel[Channel])
+			RETURN
+			SWITCH(selection,
+			"Call","% of Total Calls",
+			"Chat","% of Total Chats",
+			"% of Total Comms")
+		lineageTag: 09bd2c5f-247a-4f26-a0c3-43510b4df6cf
+
+		changedProperty = IsHidden
+
+	column Channel
+		dataType: string
+		lineageTag: 99e5f27f-0ffc-4031-8c7f-61d6a9d59c37
+		summarizeBy: none
+		sourceColumn: Channel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PCC_Channel = m
+		mode: import
+		queryGroup: Measures
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wck7MyVGK1QEyMhJLwIzQvMyU1LySzLTM1BQFoGheXipQRSwA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Channel = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Channel", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

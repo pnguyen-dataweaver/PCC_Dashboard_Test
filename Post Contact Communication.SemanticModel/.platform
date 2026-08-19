@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Post Contact Communication"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2977ae8f-500f-455f-83d9-2f1c8299bf7e"
+  }
+}

@@ -1,0 +1,85 @@
+table Period
+	lineageTag: e01a75e0-fa28-4d30-a82d-6c2b44c4717a
+
+	measure 'X axis filter' =
+			
+			var AxisChoice = SELECTEDVALUE(Period[Period Order])
+			var curmonthyear = YEAR(TODAY())
+			var monthyears = YEAR(MAX(DimDate[Date]))
+			RETURN
+			SWITCH (AxisChoice,
+			 0, 1,
+			 1, 1,
+			 2, IF(monthyears=curmonthyear,1,0),
+			 3, IF(monthyears=curmonthyear,1,0))
+		formatString: 0
+		lineageTag: 1e25f28d-12c0-421a-85ce-811ed20de859
+
+	measure QuarterHide =
+			
+			VAR _SelectedPeriod =   SELECTEDVALUE('Period'[Period Order])
+			VAR _AxisDate =  MAX('DimDate'[Date])
+			VAR _QuarterEnd = EOMONTH (DATE(YEAR(_AxisDate ), ROUNDUP(MONTH(_AxisDate )/3, 0)*3, 1), 0)
+			VAR _QuarterVisibleFrom =  _QuarterEnd + 9
+			
+			RETURN
+			IF (_SelectedPeriod = 1 && TODAY() < _QuarterVisibleFrom, 0, 1)
+		formatString: 0
+		lineageTag: d8686d46-be65-48ee-bba5-fc53e6c6c477
+
+	measure LatestMonthAlways =
+			
+			VAR _MaxDataDate = CALCULATE (MAX('DimDate'[Date]), REMOVEFILTERS ('DimDate'))
+			VAR _MaxDataMonthStart = DATE(YEAR(_MaxDataDate), MONTH(_MaxDataDate), 1)
+			VAR _CurrentAxisMonthStart = DATE(YEAR(MAX('DimDate'[Date])), MONTH(MAX('DimDate'[Date])), 1)
+			
+			RETURN
+			IF ( _CurrentAxisMonthStart = _MaxDataMonthStart, 1, 0 )
+		formatString: 0
+		lineageTag: f57a1efe-8db4-4ebc-bb1c-b0d3ed8f552f
+
+	column Period
+		lineageTag: 99bd9a88-a609-4611-8e74-2f5fa52d8b21
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Period Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Period Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Fields'
+		lineageTag: 0eba2054-8f73-4eee-b793-9d254dac35b5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Period Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Order'
+		formatString: 0
+		lineageTag: 6f86f7f2-b7b2-47e5-90d8-bdc21978e090
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Period = calculated
+		mode: import
+		source =
+				{
+				    ("Month", NAMEOF('DimDate'[MonthYear]), 0),
+				    ("Quarter", NAMEOF('DimDate'[Quarter]), 1),
+				    ("YTD", NAMEOF('DimDate'[YTD]), 2),
+				    ("YTD ", NAMEOF('DimDate'[MonthYear_axis]), 3)
+				}
+
+	annotation PBI_Id = 958977e6e28048ef864744bd4452cc7f
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "500f1305ff5ca0f236ef",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 29000,
+    "height": 598.75,
+    "width": 1300,
+    "tabOrder": 31000
+  },
+  "visualGroup": {
+    "displayName": "Summary page info",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

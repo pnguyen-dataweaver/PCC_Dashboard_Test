@@ -1,0 +1,258 @@
+table PCC_Aggregated
+	lineageTag: 9bd0a0b5-dac1-4a0a-82aa-c67eac108150
+
+	measure Emails_Campaigns = CALCULATE(SUM(PCC_Aggregated[Total_PCC]),PCC_Aggregated[interaction_type]="EMAIL")
+		formatString: 0
+		lineageTag: c8dc9efd-91ef-4916-925f-e9330478306a
+
+		changedProperty = IsHidden
+
+	measure Emails = CALCULATE(SUM(PCC_Aggregated[Total_Distinct_PCC]),PCC_Aggregated[interaction_type]="EMAIL")
+		formatString: 0
+		lineageTag: 85ff134e-5cef-4d7f-90b2-ccc49812f323
+
+		changedProperty = IsHidden
+
+	measure SMS = CALCULATE(SUM(PCC_Aggregated[Total_Distinct_PCC]),PCC_Aggregated[interaction_type]="SMS")
+		formatString: 0
+		lineageTag: f3ace54f-33ef-497a-a886-17f9ef591de7
+
+		changedProperty = IsHidden
+
+	measure SMS_Campaigns = CALCULATE(SUM(PCC_Aggregated[Total_PCC]),PCC_Aggregated[interaction_type]="SMS")
+		formatString: 0
+		lineageTag: d9040752-f2fb-4927-96d5-8a7b8b0d8a95
+
+		changedProperty = IsHidden
+
+	measure %fIntr_24h_sameACC = DIVIDE(SUM(PCC_Aggregated[fIntr_same_ACC_24h]),SUM(PCC_Aggregated[First_Intr_in_24h]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 945549b8-d7e1-4015-874e-3d63c9950040
+
+		changedProperty = IsHidden
+
+	measure %fIntr_48h_sameACC = DIVIDE(SUM(PCC_Aggregated[fIntr_same_ACC_48h]),SUM(PCC_Aggregated[First_Intr_in_48h]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: b5700400-69eb-4d6d-a97b-cec6828358c6
+
+		changedProperty = IsHidden
+
+	column Total_PCC
+		dataType: int64
+		formatString: 0
+		lineageTag: 53200dbb-a666-441f-9852-5eb970fd5288
+		summarizeBy: sum
+		sourceColumn: Total_PCC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Distinct_PCC
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a2dca05-4744-42f8-903c-089256122d71
+		summarizeBy: sum
+		sourceColumn: Total_Distinct_PCC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 43cca39a-19d1-4c57-b80d-3b33cc37df8c
+		summarizeBy: none
+		sourceColumn: DT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column mapped_interaction_wPCC
+		dataType: int64
+		formatString: 0
+		lineageTag: 41c7380f-6d66-4558-907b-62c954879273
+		summarizeBy: sum
+		sourceColumn: mapped_interaction_wPCC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column mapped_F_Interaction_wPCC
+		dataType: int64
+		formatString: 0
+		lineageTag: bf95c808-63e5-47c3-bfb3-45731163311a
+		summarizeBy: sum
+		sourceColumn: mapped_F_Interaction_wPCC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Intr_in_24h
+		dataType: int64
+		formatString: 0
+		lineageTag: ed1d561b-7065-4b0d-95b1-957c6d2f1415
+		summarizeBy: sum
+		sourceColumn: First_Intr_in_24h
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Intr_in_48h
+		dataType: int64
+		formatString: 0
+		lineageTag: 89ded810-1adb-45f6-a93d-2c383a635388
+		summarizeBy: sum
+		sourceColumn: First_Intr_in_48h
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Intr_in_30days
+		dataType: int64
+		formatString: 0
+		lineageTag: 2936a17f-66dc-4cd2-b970-e5c616c8ee47
+		summarizeBy: sum
+		sourceColumn: First_Intr_in_30days
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_hours_to_first_Intr
+		dataType: double
+		lineageTag: 59d82b82-c01a-4557-b07a-fab003ab3aa2
+		summarizeBy: sum
+		sourceColumn: avg_hours_to_first_Intr
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fIntr_same_ACC
+		dataType: int64
+		formatString: 0
+		lineageTag: 975674d0-3e11-4d49-a6fc-47bf5f884d5f
+		summarizeBy: sum
+		sourceColumn: fIntr_same_ACC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column interaction_type
+		dataType: string
+		lineageTag: 07302847-21b5-4056-af9c-3da5edeb6876
+		summarizeBy: none
+		sourceColumn: interaction_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_1
+		dataType: string
+		lineageTag: f72114e9-47b4-4bd2-92b9-4bf88d8a1405
+		summarizeBy: none
+		sourceColumn: CHANNEL_1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_2
+		dataType: string
+		lineageTag: b255e16b-aad2-455e-bf0f-917e8355c849
+		summarizeBy: none
+		sourceColumn: CHANNEL_2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOB
+		dataType: string
+		lineageTag: ab14b74b-5b16-4d07-81a5-d068862caabc
+		summarizeBy: none
+		sourceColumn: LOB
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fIntr_same_ACC_24h
+		dataType: int64
+		formatString: 0
+		lineageTag: 952fe974-0f45-4615-bdc7-68738f371452
+		summarizeBy: sum
+		sourceColumn: fIntr_same_ACC_24h
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fIntr_same_ACC_48h
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a6f292d-f6db-4585-9d8f-91ea6c4d2641
+		summarizeBy: sum
+		sourceColumn: fIntr_same_ACC_48h
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Intr_in_90days
+		dataType: int64
+		formatString: 0
+		lineageTag: a9c9c96b-2a51-4a0b-924c-5322ed0b8f02
+		summarizeBy: sum
+		sourceColumn: First_Intr_in_90days
+
+		annotation SummarizationSetBy = Automatic
+
+	column fIntr_same_ACC_30d
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f0930b3-e5db-427d-90c8-a3027202b3ea
+		summarizeBy: sum
+		sourceColumn: fIntr_same_ACC_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column fIntr_same_ACC_90d
+		dataType: int64
+		formatString: 0
+		lineageTag: d6c4504a-f5f1-47ee-bb5f-abbeaeae7ee0
+		summarizeBy: sum
+		sourceColumn: fIntr_same_ACC_90d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PCC_Aggregated = m
+		mode: import
+		queryGroup: 'Campaign Data'
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/d55723910615631a", [Catalog="dev_onepaas_uhcx_datamart", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="dev_onepaas_uhcx_datamart",Kind="Database"]}[Data], "SELECT #(lf)  DATE(DATE_TRUNC('month', notification_datetime)) DT,#(lf)  CASE WHEN Channel_1 is not null then Channel_1 ELSE 'Unidentified Channel' END CHANNEL_1,#(lf)  CASE WHEN Channel_2 is not null then Channel_2 ELSE 'Unidentified Channel' END CHANNEL_2,#(lf)  'E&I' AS LOB,#(lf)  interaction_type,#(lf)  --campaign_type,#(lf)  #(lf)    -- Notification counts#(lf)  COUNT(DISTINCT notification_id, campaign_type) AS Total_PCC,#(lf)  COUNT(DISTINCT notification_id) AS Total_Distinct_PCC,#(lf)  #(lf)  -- Calls mapped before notification (during the call) against tot_distinct_pcc#(lf)  COUNT(DISTINCT CASE WHEN UID_Earlier IS NOT NULL THEN notification_id END) AS mapped_interaction_wPCC,#(lf)  #(lf)  -- First calls received after notification against tot_distinct_pcc#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL THEN notification_id END) AS mapped_F_Interaction_wPCC,#(lf)  #(lf)  -- First calls within time windows#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL AND minutes_after_notification <= 1440 THEN notification_id END) AS First_Intr_in_24h,#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL AND minutes_after_notification > 1440 AND minutes_after_notification <= 2880 THEN notification_id END) AS First_Intr_in_48h,#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL AND minutes_after_notification > 2880 AND minutes_after_notification <= 43200 THEN notification_id END) AS First_Intr_in_30days,#(lf)  #(lf)  ROUND(AVG(CASE WHEN UID_Later IS NOT NULL THEN minutes_after_notification END) / 60, 2) AS avg_hours_to_first_Intr,#(lf)  #(lf)  -- ACC level comparisons (only for calls that have both before and after)#(lf)  COUNT(DISTINCT CASE #(lf)    WHEN UID_Earlier IS NOT NULL #(lf)      AND UID_Later IS NOT NULL #(lf)      AND acc1_before = acc1_after#(lf)    THEN notification_id #(lf)  END) AS fIntr_same_ACC,#(lf)#(lf)-----New Addition#(lf)  -- Same ACC by time window#(lf)  COUNT(DISTINCT CASE #(lf)    WHEN UID_Earlier IS NOT NULL AND UID_Later IS NOT NULL AND acc1_before = acc1_after AND minutes_after_notification <= 1440#(lf)    THEN notification_id #(lf)  END) AS fIntr_same_ACC_24h,#(lf)  COUNT(DISTINCT CASE #(lf)    WHEN UID_Earlier IS NOT NULL AND UID_Later IS NOT NULL AND acc1_before = acc1_after AND minutes_after_notification > 1440 AND minutes_after_notification <= 2880#(lf)    THEN notification_id #(lf)  END) AS fIntr_same_ACC_48h  #(lf)FROM dev_onepaas_uhcx_datamart.usr_data_weavers_global.pcc_after_call_ezcomm#(lf)GROUP BY DT, CHANNEL_1, CHANNEL_2, LOB, interaction_type#(lf)--, campaign_type", null, [EnableFolding=true]),
+				    #"Appended Query" = Table.Combine({Source, PCC_MIIM_CMS_wCampn}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Appended Query",{"campaign_type"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

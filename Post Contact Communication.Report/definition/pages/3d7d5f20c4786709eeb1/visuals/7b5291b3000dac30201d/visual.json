@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7b5291b3000dac30201d",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "height": 451.42857142857144,
+    "width": 2100,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Branch"
+                    }
+                  },
+                  "Property": "branch_join_key"
+                }
+              },
+              "queryRef": "Branch.branch_join_key",
+              "nativeQueryRef": "branch_join_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Branch"
+                    }
+                  },
+                  "Property": "BRANCH_CAMPAIGN"
+                }
+              },
+              "queryRef": "Branch.BRANCH_CAMPAIGN",
+              "nativeQueryRef": "BRANCH_CAMPAIGN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Branch"
+                    }
+                  },
+                  "Property": "CHANNEL"
+                }
+              },
+              "queryRef": "Branch.CHANNEL",
+              "nativeQueryRef": "CHANNEL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Branch"
+                    }
+                  },
+                  "Property": "BRANCH_MARKETING_TITLE"
+                }
+              },
+              "queryRef": "Branch.BRANCH_MARKETING_TITLE",
+              "nativeQueryRef": "BRANCH_MARKETING_TITLE"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Branch"
+                        }
+                      },
+                      "Property": "VIEWS"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Branch.VIEWS)",
+              "nativeQueryRef": "Sum of VIEWS"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Branch"
+                        }
+                      },
+                      "Property": "CLICKS"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Branch.CLICKS)",
+              "nativeQueryRef": "Sum of CLICKS"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Branch"
+                        }
+                      },
+                      "Property": "INSTALLS"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Branch.INSTALLS)",
+              "nativeQueryRef": "Sum of INSTALLS"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Branch"
+                        }
+                      },
+                      "Property": "REINSTALLS"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Branch.REINSTALLS)",
+              "nativeQueryRef": "Sum of REINSTALLS"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

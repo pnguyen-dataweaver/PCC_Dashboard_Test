@@ -1,0 +1,343 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 5264,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 284,
+            "y": 25
+          },
+          "nodeIndex": "Branch",
+          "nodeLineageTag": "3c9161b0-ce66-45be-b96b-aa13242d9700",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 99
+          },
+          "nodeIndex": "Period",
+          "nodeLineageTag": "e01a75e0-fa28-4d30-a82d-6c2b44c4717a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 111
+          },
+          "nodeIndex": "Measures Table",
+          "nodeLineageTag": "315f33b0-aaa1-4b72-afb2-ecfeca5e0e8d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 75
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 123
+          },
+          "nodeIndex": "Dim_LOB",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 25
+          },
+          "nodeIndex": "Calls_Chat_DGA",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4828,
+            "y": 123
+          },
+          "nodeIndex": "PCC_Channel",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112,
+            "y": 111
+          },
+          "nodeIndex": "PCC_Comm_Type",
+          "nodeLineageTag": "c72525db-7eb5-41b1-898c-0f2daa9d5f33",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5680,
+            "y": 87
+          },
+          "nodeIndex": "Definitions",
+          "nodeLineageTag": "b2d3e666-1407-4bef-8d0b-d0051002ef8a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7668,
+            "y": 99
+          },
+          "nodeIndex": "%orNum",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5964,
+            "y": 75
+          },
+          "nodeIndex": "EZCOMM_DGTL",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8236,
+            "y": 75
+          },
+          "nodeIndex": "Funnel Stage Bucket",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7100,
+            "y": 99
+          },
+          "nodeIndex": "Y-Primary (Param)",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6532,
+            "y": 99
+          },
+          "nodeIndex": "Y-Secondary (Param)",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7384,
+            "y": 75
+          },
+          "nodeIndex": "TopN Selector (DaxT)",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8804,
+            "y": 75
+          },
+          "nodeIndex": "HeaderTable",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 9088,
+            "y": 75
+          },
+          "nodeIndex": "SortOptions",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10508.383050014694,
+            "y": 74
+          },
+          "nodeIndex": "CTA_Agg",
+          "nodeLineageTag": "8fb534a9-d63a-4de2-b5ff-6090fa93baeb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10792.383050014694,
+            "y": 98
+          },
+          "nodeIndex": "CTA_Dimensions",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11076.383050014694,
+            "y": 98
+          },
+          "nodeIndex": "CTA measure",
+          "nodeLineageTag": "56f07b35-a05b-4d47-a7c3-f33914e14611",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11360.383050014694,
+            "y": 24
+          },
+          "nodeIndex": "PCC_Campn_ACC",
+          "nodeLineageTag": "a616abf3-951a-4cea-a81d-cd8fb51ad637",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 25
+          },
+          "nodeIndex": "PCC_wCampaigns",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 75
+          },
+          "nodeIndex": "PCC_Aggregated",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11644.383050014694,
+            "y": 26
+          },
+          "nodeIndex": "Control group analysis",
+          "nodeLineageTag": "a5e50011-a5c0-49ef-a68d-db0b1b039284",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11928.383050014694,
+            "y": 98
+          },
+          "nodeIndex": "Control group time filter",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 12212.383050014694,
+            "y": 38
+          },
+          "nodeIndex": "Dim_Campaigns",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

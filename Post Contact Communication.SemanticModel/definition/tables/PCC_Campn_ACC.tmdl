@@ -1,0 +1,175 @@
+table PCC_Campn_ACC
+	lineageTag: a616abf3-951a-4cea-a81d-cd8fb51ad637
+
+	measure sameACC2_color = IF(SELECTEDVALUE(PCC_Campn_ACC[ACC2_After])=SELECTEDVALUE(PCC_Campn_ACC[ACC2_Before]),1,0)
+		formatString: 0
+		lineageTag: 1e2b3456-f307-4f49-90bf-78cf2772436d
+
+	column DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 36b772f5-6345-4570-8e08-4048b0f3a377
+		summarizeBy: none
+		sourceColumn: DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CHANNEL_1
+		dataType: string
+		lineageTag: a34b6fc9-5442-4034-b4fb-5f7c73d6dcda
+		summarizeBy: none
+		sourceColumn: CHANNEL_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_2
+		dataType: string
+		lineageTag: fed671d2-303e-4c90-962f-ff262737ed00
+		summarizeBy: none
+		sourceColumn: CHANNEL_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOB
+		dataType: string
+		lineageTag: d84abe4a-971b-453a-81c9-eaed2d2a3a85
+		summarizeBy: none
+		sourceColumn: LOB
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCC_Communication
+		dataType: string
+		lineageTag: c2a36dfc-8fac-412d-b747-5805e2f1fec7
+		summarizeBy: none
+		sourceColumn: PCC_Communication
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC1_Before
+		dataType: string
+		lineageTag: bee116a5-5882-4301-8287-85854940fe1a
+		summarizeBy: none
+		sourceColumn: ACC1_Before
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC2_Before
+		dataType: string
+		lineageTag: 66b73471-c5cd-4c21-a84b-abe0a080b0e5
+		summarizeBy: none
+		sourceColumn: ACC2_Before
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC1_After
+		dataType: string
+		lineageTag: e371714d-77c1-4d04-8d6b-5c9925040dd8
+		summarizeBy: none
+		sourceColumn: ACC1_After
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC2_After
+		dataType: string
+		lineageTag: 5e9b21f6-a5a8-4b07-be66-92c4ea3cfa73
+		summarizeBy: none
+		sourceColumn: ACC2_After
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_PCC
+		dataType: int64
+		formatString: 0
+		lineageTag: 85bd663e-4a81-4754-b855-e9b8ab968800
+		summarizeBy: sum
+		sourceColumn: Total_PCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mapped_PCC_Intr
+		dataType: int64
+		formatString: 0
+		lineageTag: 962c72ee-ed63-4eb8-8e0f-9ae8049777f4
+		summarizeBy: sum
+		sourceColumn: Mapped_PCC_Intr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_F_Intr
+		dataType: int64
+		formatString: 0
+		lineageTag: da4ebcc4-6336-40ba-953c-5d41a87c3a22
+		summarizeBy: sum
+		sourceColumn: Total_F_Intr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intr_in_24h
+		dataType: int64
+		formatString: 0
+		lineageTag: 7391cdb7-27a5-4e27-ab9d-aec0d7d0683a
+		summarizeBy: sum
+		sourceColumn: Intr_in_24h
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intr_in_24-48h
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a6a1e76-59ea-4594-aba0-470a146fd956
+		summarizeBy: sum
+		sourceColumn: Intr_in_24-48h
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intr_in_48-30d
+		dataType: int64
+		formatString: 0
+		lineageTag: f7233d5e-f50b-4534-82c2-9d70e60e0525
+		summarizeBy: sum
+		sourceColumn: Intr_in_48-30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC_CHECK
+		dataType: string
+		lineageTag: 294792a1-ba82-4ce8-803a-a7a705d77311
+		summarizeBy: none
+		sourceColumn: ACC_CHECK
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: b7331029-45c2-4f0b-9710-029062ce069d
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column pcc_join_key
+		dataType: string
+		lineageTag: 12624f83-67c8-4633-9414-81472ffe3c2d
+		summarizeBy: none
+		sourceColumn: pcc_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PCC_Campn_ACC = m
+		mode: import
+		queryGroup: 'Campaign with ACC'
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/d55723910615631a", [Catalog="dev_onepaas_uhcx_datamart", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="dev_onepaas_uhcx_datamart",Kind="Database"]}[Data], "SELECT #(lf)  DATE(DATE_TRUNC('month', notification_datetime)) AS DT,#(lf)  campaign_type,#(lf)  CASE WHEN Channel_1 is not null then Channel_1 ELSE 'Unidentified' END CHANNEL_1,  #(lf)  CASE WHEN Channel_2 is not null then Channel_2 ELSE 'No Contact in 30d' END CHANNEL_2,#(lf)  'E&I' AS LOB,#(lf)  interaction_type PCC_Communication,#(lf)  ACC1_Before,#(lf)  ACC2_Before,#(lf)  ACC1_After,#(lf)  ACC2_After,#(lf)#(lf)  COUNT(DISTINCT notification_id) AS Total_PCC,#(lf)  COUNT(DISTINCT CASE WHEN UID_Earlier IS NOT NULL THEN notification_id END) AS Mapped_PCC_Intr,#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL THEN notification_id END)   AS Total_F_Intr,#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL AND minutes_after_notification <= 1440 THEN notification_id END) AS Intr_in_24h,#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL AND minutes_after_notification > 1440 AND minutes_after_notification <= 2880 THEN notification_id END)  AS `Intr_in_24-48h`,#(lf)  COUNT(DISTINCT CASE WHEN UID_Later IS NOT NULL AND minutes_after_notification > 2880 AND minutes_after_notification <= 43200 THEN notification_id END) AS `Intr_in_48-30d`,#(lf)  CASE #(lf)    WHEN ACC1_Before is not null and ACC1_After is not null and ACC1_Before = ACC1_After AND ACC2_Before = ACC2_After THEN 'SameACC12'#(lf)    WHEN ACC1_Before is not null and ACC1_After is not null and ACC1_Before = ACC1_After AND ACC2_Before != ACC2_After THEN 'SameACC1'#(lf)  ELSE 'Different' END ACC_CHECK#(lf)FROM dev_onepaas_uhcx_datamart.usr_data_weavers_global.pcc_after_call_ezcomm#(lf)GROUP BY 1,2,3,4,5,6,7,8,9,10", null, [EnableFolding=true]),
+				    #"Appended Query" = Table.Combine({Source, PCC_MIIM_CMS_ACC}),
+				    #"Added Custom" = Table.AddColumn(#"Appended Query", "pcc_join_key", each Text.Lower([campaign_type]&"_"&[PCC_Communication]))
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,54 @@
+table 'Y-Primary (Param)'
+	lineageTag: 491abad4-2671-4e6d-823e-0d478e0ff75c
+
+	column Parameter
+		lineageTag: 603b7b19-5a32-40c1-beaf-d9c60cd54751
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		lineageTag: d9f5112a-e516-4b41-bce3-cfc32a70b238
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		formatString: 0
+		lineageTag: c99952a5-364d-4364-b2d7-d27646accdc0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Y-Primary (Param)' = calculated
+		mode: import
+		source =
+				{
+				    ("Total PCC Sent", NAMEOF('Measures Table'[Total_PCC_Sent]), 0),
+				    ("Total Campaign Sent", NAMEOF('Measures Table'[Total_Campaign_Sent]), 1),
+				    ("Mapped interactions with PCC", NAMEOF('Measures Table'[Total_mapped_PCC]), 2),
+				    ("Total interactions after PCC", NAMEOF('Measures Table'[Total_mapped_First_int]), 3),
+				    ("Interactions within 24h", NAMEOF('Measures Table'[Total_fIntr_24h]), 4),
+				    ("Interactions within 48h", NAMEOF('Measures Table'[Total_fIntr_48h]), 5),
+				    ("Interactions within 30d", NAMEOF('Measures Table'[Total_fIntr_30d]), 6),
+				    ("Total Interactions same ACC", NAMEOF('Measures Table'[Total_fIntr_sameACC]), 7),
+				    ("Interactions in 24h same ACC", NAMEOF('Measures Table'[Total_fIntr_sameACC24h]), 8),
+				    ("Interactions in 48h same ACC", NAMEOF('Measures Table'[Total_fIntr_sameACC48d]), 9)
+				}
+
+	annotation PBI_Id = c530020fddb44293b355be4fc9245e4f
+

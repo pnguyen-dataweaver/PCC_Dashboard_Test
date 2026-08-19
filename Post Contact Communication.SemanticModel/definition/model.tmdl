@@ -1,0 +1,61 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Measures
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Campaign Data'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup CTA
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Campaign with ACC'
+
+	annotation PBI_QueryGroupOrder = 3
+
+annotation PBI_QueryOrder = ["Calls_Chat_DGA","Branch","Dim_Campaigns","Dim_LOB","PCC_Channel","PCC_Comm_Type","Measures Table","PCC_Aggregated","PCC_MIIM_CMS_wCampn","PCC_wCampaigns","Definitions","EZCOMM_DGTL","CTA_Agg","PCC_Campn_ACC","PCC_MIIM_CMS_ACC","Control group analysis"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","CopilotTooling","DevMode"]
+
+ref table Calls_Chat_DGA
+ref table DateTableTemplate_21066df8-6fa7-435b-b961-0f7ad8493638
+ref table Branch
+ref table DimDate
+ref table Dim_LOB
+ref table Period
+ref table 'Measures Table'
+ref table PCC_Aggregated
+ref table PCC_wCampaigns
+ref table PCC_Channel
+ref table PCC_Comm_Type
+ref table Definitions
+ref table EZCOMM_DGTL
+ref table 'Y-Secondary (Param)'
+ref table LocalDateTable_1966b700-3a0f-49a2-a335-45a09c475daf
+ref table 'Y-Primary (Param)'
+ref table 'TopN Selector (DaxT)'
+ref table %orNum
+ref table 'Funnel Stage Bucket'
+ref table HeaderTable
+ref table SortOptions
+ref table CTA_Agg
+ref table CTA_Dimensions
+ref table 'CTA measure'
+ref table PCC_Campn_ACC
+ref table 'Control group analysis'
+ref table 'Control group time filter'
+ref table Dim_Campaigns
+
+ref cultureInfo en-US
+

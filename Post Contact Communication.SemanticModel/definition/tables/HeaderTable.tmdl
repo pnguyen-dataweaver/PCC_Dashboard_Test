@@ -1,0 +1,137 @@
+table HeaderTable
+	lineageTag: 5d67ab7e-77ed-4351-b934-b1661ae6e743
+
+	measure PCC_Matrix_Value =
+			
+			VAR H = SELECTEDVALUE(HeaderTable[Group_Header])
+			VAR S = SELECTEDVALUE(HeaderTable[Sub_Group])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    H = "Total Campaigns" && S = "Total", [1_tot_PCC],
+			
+			    H = "Campaigns Mapped" && S = "Total", [1_mapped_calls],
+			    H = "Campaigns Mapped" && S = "%",     [1_%mapped_calls],
+			
+			    H = "First Intr <24H" && S = "Total",  [2_FIntr24H_tot],
+			    H = "First Intr <24H" && S = "%",      [2_FIntr24H_tot%],
+			
+			    BLANK()
+			)
+		lineageTag: 6ccd47d8-bffb-4878-b55b-6806b4983f82
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Metric' =
+			
+			SWITCH(
+			    SELECTEDVALUE(HeaderTable[MetricKey]),
+			    "Total",        [1_tot_PCC],
+			    "Mapped_Total", [1_mapped_calls],
+			    "Mapped_%",     FORMAT([1_%mapped_calls],"0%"),
+			    "Intr_Total",   [2_FIntr24H_tot],
+			    "Intr_%",       FORMAT([2_FIntr24H_tot%],"0%"),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 3681a1f4-ff7f-4a88-b554-c45d72bb6ac3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Sort_Selected =
+			
+			SWITCH(
+			    SELECTEDVALUE(HeaderTable[MetricKey]),
+			    "Total",        [1_tot_PCC],
+			    "Mapped_Total", [1_mapped_calls],
+			    "Mapped_%",     [1_%mapped_calls],
+			    "Intr_Total",   [2_FIntr24H_tot],
+			    "Intr_%",       [2_FIntr24H_tot%]
+			)
+		lineageTag: 572d345c-f47c-4871-b38d-cdc8d637c35b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Sort_By_Selected =
+			
+			VAR k = SELECTEDVALUE(SortOptions[Sort Key], "Total")
+			RETURN
+			    SWITCH(
+			        k,
+			        "Total",        [1_tot_PCC],
+			        "Mapped_Total", [1_mapped_calls],
+			        "Mapped_%",     [1_%mapped_calls],
+			        "Intr_Total",   [2_FIntr24H_tot],
+			        "Intr_%",       [2_FIntr24H_tot%],
+			        [1_tot_PCC]
+			    )
+		formatString: 0
+		lineageTag: e71e2186-bb11-4cf8-bd30-feb254fc1f5a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Group_Header
+		lineageTag: 575e28d6-06b3-469f-a24f-2c1c8658e8d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Group_Header]
+		sortByColumn: GroupSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Group
+		lineageTag: f3a89319-bb4b-4208-9907-c43323abf174
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sub_Group]
+		sortByColumn: SubSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetricKey
+		lineageTag: 586204c0-3a3b-4147-88b6-f4bc12f5abbf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MetricKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupSort
+		formatString: 0
+		lineageTag: 7ac15899-3cad-4a64-947f-d24675f9ec92
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [GroupSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubSort
+		formatString: 0
+		lineageTag: 753c83a6-ace1-4369-a4ca-986a7d2dd53a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SubSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HeaderTable = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Group_Header", STRING,
+				    "Sub_Group", STRING,
+				    "MetricKey", STRING,
+				    "GroupSort", INTEGER,
+				    "SubSort", INTEGER,
+				    {
+				        {"Total Campaigns",  "Total", "Total",        1, 1},
+				        {"Campaigns Mapped", "Total", "Mapped_Total", 2, 1},
+				        {"Campaigns Mapped", "%",     "Mapped_%",     2, 2},
+				        {"First Intr <24H",  "Total", "Intr_Total",   3, 1},
+				        {"First Intr <24H",  "%",     "Intr_%",       3, 2}
+				    }
+				)
+
+	annotation PBI_Id = 43e4087757ef4124b853465972dddf75
+

@@ -1,0 +1,119 @@
+relationship c3f8a22f-4bd3-32a6-b405-e79bd8d2c62e
+	fromColumn: PCC_Aggregated.interaction_type
+	toColumn: PCC_Comm_Type.Mapping_col
+
+relationship AutoDetected_00ae9a07-6937-4a3b-b5af-6f53f5e7bd14
+	fromColumn: PCC_Aggregated.CHANNEL_1
+	toColumn: PCC_Channel.Channel
+
+relationship AutoDetected_0af52f44-326e-470e-99bb-e28f27bf5b6c
+	fromColumn: PCC_wCampaigns.CHANNEL_1
+	toColumn: PCC_Channel.Channel
+
+relationship 6759164e-1ba9-81d3-80e6-0ceebbc17a03
+	fromColumn: PCC_wCampaigns.interaction_type
+	toColumn: PCC_Comm_Type.Mapping_col
+
+relationship AutoDetected_cabd79e4-cee7-4fb3-b686-c530b87b7080
+	fromColumn: PCC_wCampaigns.LOB
+	toColumn: Dim_LOB.'LOB (mapped)'
+
+relationship d670cb48-02ba-23d9-5691-f862aabf6253
+	fromColumn: Branch.LOB
+	toColumn: Dim_LOB.'LOB (mapped)'
+
+relationship f72a65be-cec2-a65f-eb80-f91df5ac7164
+	fromColumn: PCC_Aggregated.LOB
+	toColumn: Dim_LOB.'LOB (mapped)'
+
+relationship 228b61ff-ee34-d8f7-2c3e-2b27b9873d34
+	fromColumn: Calls_Chat_DGA.LOB
+	toColumn: Dim_LOB.'LOB (mapped)'
+
+relationship d7ee3716-1bc7-e01b-5b18-c1521b006dad
+	fromColumn: Branch.CHANNEL
+	toColumn: PCC_Comm_Type.Mapping_col
+
+relationship dde7d327-0429-4c33-b4bd-df469b032f31
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_1966b700-3a0f-49a2-a335-45a09c475daf.Date
+
+relationship f9909e06-5ed3-a64e-e913-239b8baeabb5
+	fromColumn: Branch.DATE
+	toColumn: DimDate.Date
+
+relationship 84946f0d-479f-ccdf-8a4d-3432b871b2d7
+	fromColumn: Calls_Chat_DGA.Date
+	toColumn: DimDate.Date
+
+relationship 99fed0e4-d0af-9ffd-f038-473c534fd1f2
+	fromColumn: PCC_Aggregated.DT
+	toColumn: DimDate.Date
+
+relationship 5d8a001e-65fd-365e-1e21-136e377cb40a
+	fromColumn: PCC_wCampaigns.DT
+	toColumn: DimDate.Date
+
+relationship 687f8953-5ac7-e503-14b3-3428473ad4f4
+	fromColumn: EZCOMM_DGTL.date
+	toColumn: DimDate.Date
+
+relationship 98b57449-1010-b556-de58-f6021bcfc108
+	fromColumn: CTA_Agg.Date
+	toColumn: DimDate.Date
+
+relationship AutoDetected_697e15d7-3ceb-4887-a873-5b614dc468d0
+	fromColumn: PCC_Campn_ACC.LOB
+	toColumn: Dim_LOB.'LOB (mapped)'
+
+relationship AutoDetected_b61cc6e1-3d95-4292-812f-24b74f4c4b3b
+	fromColumn: PCC_Campn_ACC.CHANNEL_1
+	toColumn: PCC_Channel.Channel
+
+relationship 43583fbd-853e-7f3e-7ce4-bedaf4e3bd6f
+	fromColumn: PCC_Campn_ACC.DT
+	toColumn: DimDate.Date
+
+relationship AutoDetected_e022ad27-7e63-41ed-8b1c-e57d0951a903
+	fromColumn: 'Control group analysis'.LOB
+	toColumn: Dim_LOB.'LOB (mapped)'
+
+relationship 5349f424-111b-8580-873b-d153fcc0683e
+	fromColumn: 'Control group analysis'.Date
+	toColumn: DimDate.Date
+
+relationship ea5a3c4c-67b3-6acd-382e-7271f054b401
+	toCardinality: many
+	fromColumn: PCC_wCampaigns.pcc_join_key
+	toColumn: Dim_Campaigns.pcc_join_key
+
+relationship 3a7dbef8-c80e-b07c-76b9-391a4867f2b4
+	toCardinality: many
+	fromColumn: EZCOMM_DGTL.digital_join_key
+	toColumn: Dim_Campaigns.digital_join_key
+
+relationship 8e97707c-b2ab-fc54-60b9-acb3483486bd
+	toCardinality: many
+	fromColumn: Branch.branch_join_key
+	toColumn: Dim_Campaigns.branch_join_key
+
+relationship 94630058-2a24-5547-b28d-3679e8ff1f72
+	toCardinality: many
+	fromColumn: CTA_Agg.Campaign_Branch_Name
+	toColumn: Dim_Campaigns.branch_marketing_title
+
+relationship 66ffcafc-c8e2-952d-5245-c894e8eaa007
+	toCardinality: many
+	fromColumn: Dim_Campaigns.Interaction_Type
+	toColumn: PCC_Comm_Type.Comm_Type
+
+relationship 836aa06e-b246-d24a-490b-b41cffc906d7
+	toCardinality: many
+	fromColumn: PCC_Campn_ACC.pcc_join_key
+	toColumn: Dim_Campaigns.pcc_join_key
+
+relationship 7779893b-1330-322b-c8d5-c74a4428afd5
+	fromColumn: Dim_Campaigns.lob
+	toColumn: Dim_LOB.'LOB (mapped)'
+

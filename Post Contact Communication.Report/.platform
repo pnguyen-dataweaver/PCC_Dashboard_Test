@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Post Contact Communication"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82310cc4-cdf7-49ce-9176-8cac7a0e2a21"
+  }
+}

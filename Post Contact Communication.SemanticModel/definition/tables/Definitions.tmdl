@@ -1,0 +1,56 @@
+table Definitions
+	lineageTag: b2d3e666-1407-4bef-8d0b-d0051002ef8a
+
+	column Category
+		dataType: string
+		lineageTag: 5c5a0886-442c-4c1c-a23a-9b7e466929fe
+		summarizeBy: none
+		sourceColumn: Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metric
+		dataType: string
+		lineageTag: 6096f98b-8bf3-435d-b16b-1e38cf78e534
+		summarizeBy: none
+		sourceColumn: Metric
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Definition
+		dataType: string
+		lineageTag: 496455b7-7b22-49f0-956a-f958b2678e2e
+		summarizeBy: none
+		sourceColumn: Definition
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Formula
+		dataType: string
+		lineageTag: 2b05f264-0586-412d-a67f-e2eade85cc0e
+		summarizeBy: none
+		sourceColumn: Formula
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Definitions = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tVdtb9s4DP4rvA4HOGi2dGuB25d+aJMbMKDtdpdiwLANgSLLiTBZMiw5Qf79kZLt+C1ZsEu/BLYskc9DPiSVb98uPkjlRH4xvnj4dE+/UgswCdwXFp+sBebAmQyU2AgFicmBs5RlcqUtWKEdHrn4MW6YmYtViuu28eiPxTJJRI6vgI6+F1dX7/6yvcPTNdNaKHoyaVpoyZmTRgMP61BYEcNyB6lIlyJHYMCNdow7YCvvKZoypSZoxo36xlsmn3eZwMU7OodWDnpDH8gzJtoZ87RxJfhHd3+nTKrJ/HHed/dZ5NLE+DBjTiC+VS5WwX6IZfSI0NeTfwqW44HJ1+dZ34bfAtFsp1kq+dgjWwkLS0bQMu8B4SnBnYjp+EzaTLEdpm2DwNhSCYjJvcnIc3UQMbi1qA+Whirvj8LlkuPbs3FMAUXU+pDaek0XPv6oE05fgVGAaAcgwFiFJJUpYTw3pCOlQJGk6NSyUleEYrCjNwG5k5q76Mun6cL7HF3Waw9yIxCkNXrhgYzaQBsQYSsxYq1UW5gHoT51UJOY/RkUdIaY/dF9nrdr1CvpXwlmHQZN1B9hy4L8SQwUyiAI4jEv0qgMXB/EaAwfNaYWFYtrCxnDH7fwVCjV5vMnYRyKPmqKoxmMbM1iwve099g9NlM42ua8oeZmqkfB+JpK8c2J8ZsMABpSy2Dku6qJy8SCNk4m9e4qolV5NaRT1mRVcmPAmhvDvto9DVNoF9WieWrYXnycjTqi8Xb+L8KNZCDIUD/1dcbpZeGw3cAteKdtHEjkDCDQyokQcOdwmVfa+RWYjsp+M19wB9gDVtigmuSwFHeAXlQRY1EVyslM7cvO/jrL45qI5zuY9LNwPZT5lunTsn8uOH0NHAPT00GndKdK8p+23Tb9EuSCmzwOc6TuiNjb8VOU5CaF+5xp7C44eRgNnFGFKpjspOQuy7ApWkd9peUNmzJKIXwgV6lZSppnYiO5oIsJGlgWLszofWQoEiUAj6lyXvkYcP+vkIcA5OKMEPZ+hgYYPIYx9Hk67QyrOukFR7c2wYGx6wwtrCvq7WcaQB9kbp23CizB7QOYCDAKQeBkjstNg9MxCLSuW6gKt4UDu3M5bv1tha6H14Kc+vdOwjYiXzEBa1Og7pMAFY3l5Tcajk6m+MN+Cu1nXTJAByKpg43RAcLet7f0uv3aODkQNYKCuoV3N+tjIaO8+V0lEdxB90xsifs4nid8/na2/8Ahqr9cEsqjLE7j8Prm/YvRqNFeEtajZG7eHycT4834BD7XV37ni3IhqEe5XL/1IAb5eJ1ahlK8G6zLisfbHo+M89Ax/OkcL7YmlMh2LbFb+c+s/md3GkHEsPAVtvC4bsOCyRfEhpbaFF4dHizNeeL7R/13JaOqljoxlMaw2yH6tJ4xvYsBfJFWugbMYMJCoVmBV3btqDFS72r8uSPrUYBdjzXrOjl49WBW2MdbBJRfIqRbsZzQ4HgJ6L8B/Md/", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Category = _t, Metric = _t, Definition = _t, Formula = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Category", type text}, {"Metric", type text}, {"Definition", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

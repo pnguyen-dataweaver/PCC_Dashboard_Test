@@ -1,0 +1,218 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "8cb38646364be574833e",
+  "displayName": "Campaign Details",
+  "displayOption": "ActualSize",
+  "height": 2500,
+  "width": 1450,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "49bf1893bc8763cbe1ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Date_13M_window"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimDate",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Date_13M_window"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "1L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "40e08f43ce945203637e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "HeaderTable"
+              }
+            },
+            "Property": "Sort_By_Selected"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "474caaa2e2fec019f4b9",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "a4b6197ffbbdb55ed1e0",
+        "boundFilter": "40e08f43ce945203637e",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "HeaderTable"
+              }
+            },
+            "Property": "Sort_By_Selected"
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "f246c57354443bee6263",
+      "target": "79218e9e1c42b08b067e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "12a1ea4f5e93738126ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "bdf1ede2e3749ee14868",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "7ea46734c8c0cd34850e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "d2d7ff0d5092aa735b91",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "0451693341a5356127b9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c8bcb4cd91879ce86d66",
+      "target": "0e1dfd9e4e9330927b72",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8bcb4cd91879ce86d66",
+      "target": "f246c57354443bee6263",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8bcb4cd91879ce86d66",
+      "target": "47835cca46210743ee00",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "20b6cae7a8aac41c1116",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "bd4de791007721468280",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "514c943a4b938b67425e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "d6b3c604614b57093b0a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "ed75f4a3887994937068",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "e876724f884cad5ee1ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "73ad3c1c70867d640980",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "b63d7e7ce87be16d0865",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8bcb4cd91879ce86d66",
+      "target": "0451693341a5356127b9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "c8bcb4cd91879ce86d66",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0e1dfd9e4e9330927b72",
+      "target": "c8bcb4cd91879ce86d66",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0e1dfd9e4e9330927b72",
+      "target": "d2d7ff0d5092aa735b91",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1c86d552a4ed42b85c60",
+      "target": "79218e9e1c42b08b067e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f246c57354443bee6263",
+      "target": "70339c624538c76a02a3",
+      "type": "NoFilter"
+    }
+  ]
+}

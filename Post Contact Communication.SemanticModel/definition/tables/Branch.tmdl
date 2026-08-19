@@ -1,0 +1,298 @@
+table Branch
+	lineageTag: 3c9161b0-ce66-45be-b96b-aa13242d9700
+
+	measure 'PoP% Reinstall' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE(SUM(Branch[REINSTALLS]),DimDate[YTD_Flag]=1),SUM(Branch[REINSTALLS]))
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE(SUM(Branch[REINSTALLS]),SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE(SUM(Branch[REINSTALLS]),SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE(SUM(Branch[REINSTALLS]),SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 6af94c93-fa4e-45a2-8649-db16915de1e4
+
+		changedProperty = IsHidden
+
+	measure 'PoP% Install' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE(SUM(Branch[INSTALLS]),DimDate[YTD_Flag]=1),SUM(Branch[INSTALLS]))
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE(SUM(Branch[INSTALLS]),SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE(SUM(Branch[INSTALLS]),SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE(SUM(Branch[INSTALLS]),SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 3ab450ca-2f32-4020-ae68-5e2b7c477af3
+
+		changedProperty = IsHidden
+
+	measure 'PoP% Clicks' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Quick_link_email],DimDate[YTD_Flag]=1),SUM(Branch[CLICKS]))
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Quick_link_email],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Quick_link_email],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Quick_link_email],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: f58fe19b-4869-4526-815b-aa91d55e7732
+
+		changedProperty = IsHidden
+
+	measure Comm_click_email = CALCULATE(SUM(Branch[CLICKS]),Branch[CHANNEL]="EMAIL" && Branch[EZComm_Flag]=1)
+		formatString: 0
+		lineageTag: 64be9341-2cf6-47a4-a431-b327baff244d
+
+		changedProperty = IsHidden
+
+	measure Comm_click_sms = CALCULATE(SUM(Branch[CLICKS]),Branch[CHANNEL]="SMS" && Branch[EZComm_Flag]=1)
+		formatString: 0
+		lineageTag: e4346ac4-ffc1-4180-ad43-3d46351e3d7c
+
+		changedProperty = IsHidden
+
+	measure 'PoP% EmailClick' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Comm_click_email],DimDate[YTD_Flag]=1),[Comm_click_email])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Comm_click_email],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Comm_click_email],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Comm_click_email],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 990145da-548e-4244-b22e-e469e849a3e8
+
+		changedProperty = IsHidden
+
+	measure 'PoP% SMSClick' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Comm_click_sms],DimDate[YTD_Flag]=1),[Comm_click_sms])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Comm_click_sms],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Comm_click_sms],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Comm_click_sms],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 8dbe901c-8c9d-4b28-89c1-5ee2006d81d4
+
+		changedProperty = IsHidden
+
+	measure Quick_link_email = CALCULATE(SUM(Branch[CLICKS]), Branch[EZComm_Flag]=1)
+		formatString: 0
+		lineageTag: 20227b2d-6c69-4336-a54f-ab7617b82c3c
+
+		changedProperty = IsHidden
+
+	column DATE
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 1b3d065c-fba0-4ceb-9ee4-887358630f2f
+		summarizeBy: none
+		sourceColumn: DATE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CHANNEL
+		dataType: string
+		lineageTag: bd4ac38d-3640-41d5-a34a-24fb637e3863
+		summarizeBy: none
+		sourceColumn: CHANNEL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLICKS
+		dataType: int64
+		formatString: 0
+		lineageTag: 36b7fa07-1566-4a87-861e-30ad0b416de1
+		summarizeBy: sum
+		sourceColumn: CLICKS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSTALLS
+		dataType: int64
+		formatString: 0
+		lineageTag: 8780617c-5088-4bda-aa0f-2cb7a586c118
+		summarizeBy: sum
+		sourceColumn: INSTALLS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column APP_OPENS
+		dataType: int64
+		formatString: 0
+		lineageTag: 24719625-5704-42ce-9530-6d8c703d0aa9
+		summarizeBy: sum
+		sourceColumn: APP_OPENS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REINSTALLS
+		dataType: int64
+		formatString: 0
+		lineageTag: c043983a-da8c-4158-8ffd-3a45150d784f
+		summarizeBy: sum
+		sourceColumn: REINSTALLS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIEWS
+		dataType: int64
+		formatString: 0
+		lineageTag: 49e64446-d456-4feb-95c7-f301fac0b284
+		summarizeBy: sum
+		sourceColumn: VIEWS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAGEVIEWS
+		dataType: int64
+		formatString: 0
+		lineageTag: eeb3dbc6-df6d-431c-a72f-5d2da0addc1c
+		summarizeBy: sum
+		sourceColumn: PAGEVIEWS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOB = ```
+			SWITCH( TRUE(),    
+			    // All 4 LOBs
+			    CONTAINSSTRING([CAMPAIGN_NAME], "E&I") && CONTAINSSTRING([CAMPAIGN_NAME], "M&R") && CONTAINSSTRING([CAMPAIGN_NAME], "C&S") &&
+			    CONTAINSSTRING([CAMPAIGN_NAME], "IFP"), "All LOBs",
+			    CONTAINSSTRING([CAMPAIGN_NAME], "C&S DSNP"), "C&S DSNP",
+			    CONTAINSSTRING([CAMPAIGN_NAME], "C&S Medicaid"), "C&S Medicaid",
+			    // Any 2-way combinations
+			    (CONTAINSSTRING([CAMPAIGN_NAME], "E&I") && CONTAINSSTRING([CAMPAIGN_NAME], "M&R")) ||
+			    (CONTAINSSTRING([CAMPAIGN_NAME], "E&I") && CONTAINSSTRING([CAMPAIGN_NAME], "C&S")) ||
+			    (CONTAINSSTRING([CAMPAIGN_NAME], "E&I") && CONTAINSSTRING([CAMPAIGN_NAME], "IFP")) ||
+			    (CONTAINSSTRING([CAMPAIGN_NAME], "M&R") && CONTAINSSTRING([CAMPAIGN_NAME], "C&S")) ||
+			    (CONTAINSSTRING([CAMPAIGN_NAME], "M&R") && CONTAINSSTRING([CAMPAIGN_NAME], "IFP")) ||
+			    (CONTAINSSTRING([CAMPAIGN_NAME], "C&S") && CONTAINSSTRING([CAMPAIGN_NAME], "IFP")), "Multiple LOBs",
+			    // Explicit "All LOBs" mentions
+			    CONTAINSSTRING([CAMPAIGN_NAME], "All LOBs") || CONTAINSSTRING([CAMPAIGN_NAME], "All LOB"), "All LOBs",
+			    // Single LOBs
+			    CONTAINSSTRING([CAMPAIGN_NAME], "E&I"), "E&I",
+			    CONTAINSSTRING([CAMPAIGN_NAME], "C&S"), "C&S",
+			    CONTAINSSTRING([CAMPAIGN_NAME], "M&R"), "M&R",
+			    CONTAINSSTRING([CAMPAIGN_NAME], "IFP"), "IFP",
+			    // Special cases
+			    CONTAINSSTRING([CAMPAIGN_NAME], "myUHC.com"), "E&I",
+			    CONTAINSSTRING([CAMPAIGN_NAME], "UHC.com"), "Multiple LOBs",
+			    "Others")
+			```
+		lineageTag: 84c3d053-4103-4328-b9e6-a68d687ede9b
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EZComm_Flag = IF( CONTAINSSTRING(LOWER(Branch[CAMPAIGN_NAME]), "ezcomm") || CONTAINSSTRING(LOWER(Branch[CAMPAIGN_NAME]), "ez comm"), 1, 0)
+		formatString: 0
+		lineageTag: 90202638-a683-42e6-b16c-99b8b2952bf7
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOB1
+		dataType: string
+		lineageTag: 9872a00e-2263-433e-b30f-58246d3be37f
+		summarizeBy: none
+		sourceColumn: LOB1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_join_key
+		dataType: string
+		lineageTag: ee765222-49d4-4488-b2a3-7dbf7a833ffd
+		summarizeBy: none
+		sourceColumn: branch_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_NAME
+		dataType: string
+		lineageTag: 8ce9f60a-b000-440b-bdcd-7803ba212cd1
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name_mapped_test =
+			
+			CALCULATE(
+			    SELECTEDVALUE(Dim_Campaigns[Campaign_Type]),
+			    FILTER(
+			        Dim_Campaigns,
+			        Dim_Campaigns[branch_join_key] = Branch[branch_join_key]
+			    )
+			)
+		lineageTag: 27510fa1-2282-47b5-aebe-eba6b0afbcba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRANCH_MARKETING_TITLE
+		dataType: string
+		lineageTag: 3240dabb-d8af-439d-9107-2302707e4764
+		summarizeBy: none
+		sourceColumn: BRANCH_MARKETING_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRANCH_CAMPAIGN
+		dataType: string
+		lineageTag: 6b95b389-5373-40eb-a76d-7b297c917538
+		summarizeBy: none
+		sourceColumn: BRANCH_CAMPAIGN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Branch = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/d55723910615631a", [Catalog="prod_onepaas_uhcx_raw", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="prod_onepaas_uhcx_raw",Kind="Database"]}[Data], "SELECT *, LOWER(CONCAT(BRANCH_CAMPAIGN, '_', CHANNEL)) branch_join_key#(lf), CASE #(lf)        WHEN CAMPAIGN_NAME ILIKE '%E&I%' #(lf)          OR CAMPAIGN_NAME ILIKE '%myUHC.com%'#(lf)          OR CAMPAIGN_NAME ILIKE 'ei-%' THEN 'E&I'#(lf)#(lf)        WHEN CAMPAIGN_NAME ILIKE '%M&R%' #(lf)          OR CAMPAIGN_NAME ILIKE 'mr-%'#(lf)          OR CAMPAIGN_NAME ILIKE 'GMA%'#(lf)          OR CAMPAIGN_NAME ILIKE 'Med Supp%'#(lf)          OR CAMPAIGN_NAME ILIKE 'MedSupp%' THEN 'M&R'#(lf)#(lf)        WHEN CAMPAIGN_NAME ILIKE '%C&S%'#(lf)          OR CAMPAIGN_NAME ILIKE '%Medicaid%'#(lf)          OR CAMPAIGN_NAME ILIKE 'cs-%' THEN 'C&S'#(lf)#(lf)        WHEN CAMPAIGN_NAME ILIKE '%IFP%' #(lf)          OR CAMPAIGN_NAME ILIKE 'ifp-%' THEN 'IFP'#(lf)        WHEN CAMPAIGN_NAME ILIKE '%All LOB%' THEN 'All LOBs'#(lf)        #(lf)        ELSE 'Others'#(lf)       END AS LOB1#(lf)FROM (#(lf)SELECT CAST(DATE_RANGE AS DATE) AS DATE#(lf)     , COALESCE(LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE, LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CAMPAIGN) AS CAMPAIGN_NAME#(lf)     , LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE BRANCH_MARKETING_TITLE#(lf)     , REGEXP_REPLACE(LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CAMPAIGN, '^cid=', '') BRANCH_CAMPAIGN#(lf)     , LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CHANNEL#(lf)     , CASE WHEN LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE ilike '%email%SMS%' THEN 'multi-channel'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE ilike '%email%' THEN 'EMAIL'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE ilike '%SMS%' THEN 'SMS'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE ilike '%quick link%' THEN 'Quick Link'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CAMPAIGN ilike '%email%' THEN 'EMAIL'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CAMPAIGN ilike '%SMS%' THEN 'SMS'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_TILDE_FEATURE ilike '%email%SMS%' THEN 'multi-channel'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_TILDE_FEATURE ilike '%email' THEN 'EMAIL'#(lf)            WHEN LAST_ATTRIBUTED_TOUCH_DATA_TILDE_FEATURE ilike '%SMS%' THEN 'SMS'#(lf)            ELSE LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CHANNEL#(lf)       END as CHANNEL#(lf)--     , array_join(LAST_ATTRIBUTED_TOUCH_DATA_TILDE_TAGS, ',') as CAMPAIGN_TAGS#(lf)     , SUM(CLICKS) AS CLICKS#(lf)     , SUM(INSTALLS) AS INSTALLS#(lf)     , SUM(APP_OPENS) AS APP_OPENS#(lf)     , SUM(REINSTALL) as REINSTALLS#(lf)     , SUM(VIEWS) as VIEWS#(lf)     , SUM(PAGEVIEW) as PAGEVIEWS#(lf)FROM prod_onepaas_uhcx_raw.branch.branch#(lf)WHERE CAST(DATE_RANGE AS DATE)>='2025-04-01'#(lf)GROUP BY CAST(DATE_RANGE AS DATE), LAST_ATTRIBUTED_TOUCH_DATA_DOLLAR_MARKETING_TITLE, LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CAMPAIGN, LAST_ATTRIBUTED_TOUCH_DATA_TILDE_FEATURE, LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CHANNEL, #(lf)CHANNEL, LAST_ATTRIBUTED_TOUCH_DATA_TILDE_TAGS)", null, [EnableFolding=true]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"LAST_ATTRIBUTED_TOUCH_DATA_TILDE_CHANNEL"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

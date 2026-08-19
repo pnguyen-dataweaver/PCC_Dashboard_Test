@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "91e903b761e827a602ae",
+  "position": {
+    "x": 2.5,
+    "y": 1642.5,
+    "z": 7000,
+    "height": 457.5,
+    "width": 1448.75,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "line XY Time Grain",
+    "groupMode": "ScaleMode"
+  }
+}

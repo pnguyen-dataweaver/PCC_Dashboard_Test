@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "92949ffa430c00b230c9",
+  "position": {
+    "x": 0,
+    "y": 46.774193548387096,
+    "z": 31000,
+    "height": 951.61290322580646,
+    "width": 1300,
+    "tabOrder": 29000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Branch"
+                    }
+                  },
+                  "Property": "CAMPAIGN_NAME"
+                }
+              },
+              "queryRef": "Branch.CAMPAIGN_NAME",
+              "nativeQueryRef": "CAMPAIGN_NAME"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "Campaign_Type"
+                }
+              },
+              "queryRef": "Dim_Campaign_new.Campaign_Type",
+              "nativeQueryRef": "Campaign_Type"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
