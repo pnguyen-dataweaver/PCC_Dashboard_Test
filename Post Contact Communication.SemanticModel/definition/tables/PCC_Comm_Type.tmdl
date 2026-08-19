@@ -1,0 +1,37 @@
+table PCC_Comm_Type
+	lineageTag: c72525db-7eb5-41b1-898c-0f2daa9d5f33
+
+	column Mapping_col
+		dataType: string
+		lineageTag: 3a9ef617-9f3c-4fd9-b85a-948013b9fb04
+		summarizeBy: none
+		sourceColumn: Mapping_col
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comm_Type
+		dataType: string
+		lineageTag: 103441e2-824e-48cd-8c8a-7ee5c1413585
+		summarizeBy: none
+		sourceColumn: Comm_Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PCC_Comm_Type = m
+		mode: import
+		queryGroup: Measures
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcvV19PRR0lFyzU3MzFGK1YlWCvYNBvJBJJSnUJJaUQITigUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Mapping_col = _t, Comm_Type = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Mapping_col", type text}, {"Comm_Type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

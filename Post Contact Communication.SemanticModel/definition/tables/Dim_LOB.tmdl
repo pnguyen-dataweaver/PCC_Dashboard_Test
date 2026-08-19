@@ -1,0 +1,48 @@
+table Dim_LOB
+	lineageTag: 3a15f495-1aac-44ab-8649-753500d34e11
+
+	column 'Line of Business'
+		dataType: string
+		lineageTag: 1c051744-b4f6-4587-93d2-2b447838dad3
+		summarizeBy: none
+		sourceColumn: Line of Business
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LOB (mapped)'
+		dataType: string
+		lineageTag: 8bdbc3dc-0d46-46bb-93dd-089b48428b0e
+		summarizeBy: none
+		sourceColumn: LOB (mapped)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 1e4eb1ca-18ff-4e17-a2a1-6f9484d15f13
+		summarizeBy: none
+		sourceColumn: Segment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_LOB = m
+		mode: import
+		queryGroup: Measures
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wco0pNTAwMvNU0sHKjNWJVnKGcIKB4tiYyEoUXIL9AlDVgUVQ1PimpmQmJ2amoKqDi4LU+kLEg0DiWJggJZ5uIIsQJEjMvyQjtagYKIDOAEk65uQo+Pg7gUSxMWNjAQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [LOB = _t, #"Line of Business" = _t, Segment = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Line of Business", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"LOB", "LOB (mapped)"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

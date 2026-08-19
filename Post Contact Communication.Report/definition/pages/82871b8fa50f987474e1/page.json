@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "82871b8fa50f987474e1",
+  "displayName": "Call Analysis",
+  "displayOption": "ActualSize",
+  "height": 900,
+  "width": 1450,
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "f3d66cd23d2d5075ebed",
+      "target": "b73573f9d742c703ec68",
+      "type": "NoFilter"
+    }
+  ]
+}

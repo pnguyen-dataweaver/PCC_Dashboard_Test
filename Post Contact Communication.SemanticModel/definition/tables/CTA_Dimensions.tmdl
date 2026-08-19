@@ -1,0 +1,53 @@
+table CTA_Dimensions
+	lineageTag: f38e7350-8cf2-490b-9cfa-b94157f31633
+
+	column Parameter
+		lineageTag: 942c7f43-4cff-448d-a29b-47b386fc28ea
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		lineageTag: 4a2238b8-2ea0-4a9a-8ef0-540a0aa3b7d8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		formatString: 0
+		lineageTag: 0553f9f1-c245-421c-a94c-f7911630e342
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CTA_Dimensions = calculated
+		mode: import
+		source =
+				{
+				    ("Month", NAMEOF('DimDate'[MonthYear]), 0),
+				    ("Initiator", NAMEOF('Dim_campaigns'[initiator]), 1),
+				    ("LOB", NAMEOF('Dim_LOB'[Line of Business]), 2),
+				    ("CTA Goal", NAMEOF('Dim_campaigns'[cta_goal]), 3),
+				    ("CTA Intent", NAMEOF('Dim_campaigns'[cta_intent]), 4),
+				    ("Campaign Type", NAMEOF('Dim_campaigns'[campaign_type]), 5),
+				    ("Interaction Type", NAMEOF('PCC_Comm_Type'[Comm_Type]), 6),
+				    ("Marketing Title", NAMEOF('Dim_campaigns'[marketing_title]), 7),
+				    ("Campaign", NAMEOF('Dim_campaigns'[campaign]), 8)
+				}
+
+	annotation PBI_Id = 6c2e423ef23e47439d1dbd466bf68e3a
+

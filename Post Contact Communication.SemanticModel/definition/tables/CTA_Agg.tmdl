@@ -1,0 +1,229 @@
+table CTA_Agg
+	lineageTag: 8fb534a9-d63a-4de2-b5ff-6090fa93baeb
+
+	measure m_sends = IF(SUM(PCC_wCampaigns[Total_PCC]) = 0, BLANK(), SUM(PCC_wCampaigns[Total_PCC]) )
+		formatString: #,0
+		lineageTag: 5afa19a6-5983-4a2c-8121-c9421be8b225
+
+		changedProperty = IsHidden
+
+	measure m_clicks = IF(SUM(CTA_Agg[clicks]) = 0, BLANK(), SUM(CTA_Agg[clicks]))
+		formatString: #,0
+		lineageTag: 321052be-bc56-4d65-8d80-e4ee97541f2f
+
+		changedProperty = IsHidden
+
+	measure m_click_thru_rate_ctr =
+			
+			VAR Sends = [m_sends]
+			VAR Clicks = [m_clicks]
+			VAR Rate =  IF (Sends > 0, DIVIDE ( Clicks, Sends ), BLANK ())
+			RETURN
+			IF ( Rate <= 1, Rate, 1.0)   //DIVIDE ( Success, Sends )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: af31085f-7cdf-4481-a0fa-f129eeacd4da
+
+		changedProperty = IsHidden
+
+	measure 'PoP Clicks%' = ```
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = [m_clicks]
+			var Value_LP = CALCULATE([m_clicks],SAMEPERIODLASTYEAR(DimDate[Date]))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			
+			Return
+			IF(ISERROR(PoP), "NA", 
+			   IF(PoP>=0, 
+			      UNICHAR(11165) & FORMAT(PoP,"#,##0.0%" ), 
+			      UNICHAR(11167) & FORMAT(PoP,"#,##0.0%" )))
+			```
+		lineageTag: 59cb1686-d7b5-4131-a003-9a3d59499058
+
+		changedProperty = IsHidden
+
+	measure 'PoP Sends% TBD' = ```
+			
+						
+						var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+						
+						VAR Value_CP =
+						IF(PeriodOrder = 0,CALCULATE([m_sends],DATESMTD('DimDate'[Date])),
+						IF(PeriodOrder = 1,CALCULATE([m_sends],DATESQTD('DimDate'[Date])),
+						IF(PeriodOrder = 2,CALCULATE([m_sends],DimDate[YTD_Flag] = 1),
+						[m_sends])))
+						
+						var Value_LP = SWITCH(TRUE(),
+						                PeriodOrder=0, CALCULATE([m_sends],DATESINPERIOD('DimDate'[Date],EOMONTH(MAX ('DimDate'[Date]), -12 ),-1,MONTH)),
+						                PeriodOrder=1, CALCULATE([m_sends],DATESINPERIOD('DimDate'[Date],ENDOFQUARTER(DATEADD('DimDate'[Date], -4, QUARTER)),-1,QUARTER)),  
+						                PeriodOrder=2, CALCULATE([m_sends],DATESYTD(DATEADD('DimDate'[Date], -1, YEAR))))
+						
+						
+						VAR PoP =  DIVIDE(Value_CP - Value_LP, Value_LP)
+						
+						RETURN
+						    IF(ISBLANK(PoP),BLANK (),
+						        IF(
+						            PoP >= 0,
+						            UNICHAR ( 11165 ) & FORMAT ( PoP, "#,##0.0%" ),
+						            UNICHAR ( 11167 ) & FORMAT ( PoP, "#,##0.0%" )
+						        )
+						    )
+			```
+		lineageTag: 0f97093d-2098-4fb1-b7fe-43acd8b1b988
+
+		changedProperty = IsHidden
+
+	measure 'PoP Send%_New' = ```
+			
+			Var Value_CP = [m_sends]
+			var Value_LP = CALCULATE([m_sends],SAMEPERIODLASTYEAR(DimDate[Date]))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			
+			Return
+			IF(ISERROR(PoP), "NA", 
+			   IF(PoP>=0, 
+			      UNICHAR(11165)&FORMAT(PoP,"#,##0.0%" ), 
+			      UNICHAR(11167)&FORMAT(PoP,"#,##0.0%" )))
+			```
+		lineageTag: cbff76ed-34a4-42d1-8fed-46bf7c68176b
+
+		changedProperty = IsHidden
+
+	measure 'CTR %' = FORMAT([m_click_thru_rate_ctr], "#,##0.0%")
+		lineageTag: a6e98056-7eb3-4f28-a501-2264bd04b61e
+
+		changedProperty = IsHidden
+
+	measure 'PoP CTR%' = ```
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = [m_click_thru_rate_ctr]
+			var Value_LP = CALCULATE([m_click_thru_rate_ctr],SAMEPERIODLASTYEAR(DimDate[Date]))
+			var PoP = (Value_CP-Value_LP)*100
+			
+			Return
+			IF(ISERROR(PoP), "NA", 
+			   IF(PoP>=0, 
+			      UNICHAR(11165)&FORMAT(PoP,"#,##0.0" & " pp" ), 
+			      UNICHAR(11167)&FORMAT(PoP,"#,##0.0" & " pp" )))
+			```
+		lineageTag: 7913fb50-8ef0-46bf-933c-b103e2f84b82
+
+		changedProperty = IsHidden
+
+	measure m_cta_success = IF(SUM(CTA_Agg[cta_success]) = 0, BLANK(), SUM(CTA_Agg[cta_success]))
+		formatString: #,0
+		lineageTag: 40ad599f-e6c8-4bee-ade7-60be0e77af01
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'PoP CTA Success%' = ```
+			
+			Var Value_CP = [m_cta_success]
+			var Value_LP = CALCULATE([m_cta_success],SAMEPERIODLASTYEAR(DimDate[Date]))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			
+			Return
+			IF(ISERROR(PoP), "NA", 
+			   IF(PoP>=0, 
+			      UNICHAR(11165)&FORMAT(PoP,"#,##0.0%" ), 
+			      UNICHAR(11167)&FORMAT(PoP,"#,##0.0%" )))
+			```
+		lineageTag: b07e8851-6b3e-40ab-a43b-3f8ad9570470
+
+		changedProperty = IsHidden
+
+	measure m_cta_success_rate =
+			
+			VAR Sends = [m_sends]
+			VAR Success = [m_cta_success]
+			VAR Rate = IF (Sends > 0,  DIVIDE ( Success, Sends ), BLANK ())
+			RETURN
+			    IF(Rate <= 1, Rate, 1.0)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 66221d2a-0944-4bf6-b4ce-2e57911caff0
+
+		changedProperty = IsHidden
+
+	measure 'PoP CTA Success Rate%' = ```
+			
+			Var Value_CP = [m_cta_success_rate]
+			var Value_LP = CALCULATE([m_cta_success_rate],SAMEPERIODLASTYEAR(DimDate[Date]))
+			var PoP = (Value_CP-Value_LP)*100
+			
+			Return
+			IF(ISERROR(PoP), "NA", 
+			   IF(PoP>=0, 
+			      UNICHAR(11165)&FORMAT(PoP,"#,##0.0" & " pp" ), 
+			      UNICHAR(11167)&FORMAT(PoP,"#,##0.0" & " pp" )))
+			```
+		lineageTag: 98d20943-4882-4a34-b7ab-945ef4cfa7a4
+
+		changedProperty = IsHidden
+
+	column Date
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: e7915e1c-51cd-4f7f-a0d7-651647dd811e
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Campaign_Branch_Name
+		dataType: string
+		lineageTag: b637d6a8-30b6-4ded-9745-4b33407725c6
+		summarizeBy: none
+		sourceColumn: Campaign_Branch_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cta_success
+		dataType: double
+		formatString: 0
+		lineageTag: 817c1177-0a5f-47f8-aecf-dea330a701d8
+		summarizeBy: sum
+		sourceColumn: cta_success
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 45e05694-6e73-4d68-b09c-a7503f9f99f9
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CTA_Agg = m
+		mode: import
+		queryGroup: CTA
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/404659da99975444", [Catalog="prod_onepaas_uhcx_raw", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="prod_onepaas_uhcx_raw",Kind="Database"]}[Data], "WITH cta AS (#(lf)  SELECT cta_interaction_date AS Date, MARKETING_TITLE AS Campaign_Branch_Name, SUM(cta_success) AS cta_success#(lf)  FROM dev_onepaas_uhcx_datamart.usr_data_weavers_global.pcc_ez_comm_cta#(lf)  GROUP BY 1, 2#(lf)),#(lf)#(lf)clicks AS (#(lf)  SELECT interaction_date AS Date, Marketing_title AS Campaign_Branch_Name, SUM(Clicks) AS clicks#(lf)  FROM dev_onepaas_uhcx_datamart.usr_data_weavers_global.pcc_ez_comm_clicks#(lf)  WHERE interaction_date >= '2025-04-09'#(lf)  GROUP BY 1, 2#(lf))#(lf)#(lf)SELECT #(lf)  COALESCE(c.Date, cl.Date) AS Date,#(lf)  COALESCE(c.Campaign_Branch_Name, cl.Campaign_Branch_Name) AS Campaign_Branch_Name,#(lf)  c.cta_success,#(lf)  cl.clicks#(lf)FROM cta c#(lf)FULL OUTER JOIN clicks cl ON c.Date = cl.Date AND c.Campaign_Branch_Name = cl.Campaign_Branch_Name", null, [EnableFolding=true]),
+				    #"Replaced Value" = Table.ReplaceValue(Source,"E&I EZ Comm Dynamic Template Prior Authorization Tracker  Email Ongoing Web Only 01.01.26 Claire Rettler","E&I EZ Comm Dynamic Template Prior Authorization Tracker Email Ongoing Web Only 01.01.26 Claire Rettler",Replacer.ReplaceText,{"Campaign_Branch_Name"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

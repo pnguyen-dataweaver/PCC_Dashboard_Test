@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7353c0cf52cc5a0002b4",
+  "position": {
+    "x": 0,
+    "y": 658.57142857142867,
+    "z": 8000,
+    "height": 532.85714285714289,
+    "width": 1450,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "Bookmark icons",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

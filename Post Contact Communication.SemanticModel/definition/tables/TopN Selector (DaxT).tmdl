@@ -1,0 +1,38 @@
+table 'TopN Selector (DaxT)'
+	lineageTag: 8a249ed8-9597-40ae-8d43-830d318eb16f
+
+	measure 'Rank by PCC Sent' = RANKX(ALLSELECTED(PCC_wCampaigns[campaign_type]), [Total Notification], , DESC, Dense)
+		formatString: 0
+		lineageTag: 7e9e50a7-00d4-4bd8-b130-c78f6b5198a7
+
+	measure 'TopN Filter' =
+			
+			VAR SelectedN = SWITCH(SELECTEDVALUE('TopN Selector (DaxT)'[TopN]),
+			 "10", 10,
+			 "20", 20,
+			 5000)
+			RETURN
+			IF([Rank by PCC Sent] <= SelectedN, 1, 0)
+		formatString: 0
+		lineageTag: 9a253e97-d465-4c0b-8c9c-3001fb7cedeb
+
+	column TopN
+		lineageTag: f68cdf59-63ac-4a8c-8149-ad9579a4ba60
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TopN]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'TopN Selector (DaxT)' = calculated
+		mode: import
+		source =
+				DATATABLE("TopN", STRING,
+				    {
+				        {"10"},
+				        {"20"},
+				        {"All"}
+				    })
+
+	annotation PBI_Id = 7fa6e94b933b499581279fb18c7cb5e6
+

@@ -1,0 +1,398 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "9c3bf1c115822b004749",
+  "position": {
+    "x": 4,
+    "y": 966.25,
+    "z": 26000,
+    "height": 332,
+    "width": 658.75,
+    "tabOrder": 25000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Funnel Stage Bucket"
+                    }
+                  },
+                  "Property": "Stage"
+                }
+              },
+              "queryRef": "Funnel Stage Bucket.Stage",
+              "nativeQueryRef": "Stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Funnel Stage Bucket"
+                    }
+                  },
+                  "Property": "StageOrder"
+                }
+              },
+              "queryRef": "Sum(Funnel Stage Bucket.StageOrder)",
+              "nativeQueryRef": "StageOrder"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Funnel Stage Bucket"
+                    }
+                  },
+                  "Property": "Bucket"
+                }
+              },
+              "queryRef": "Funnel Stage Bucket.Bucket",
+              "nativeQueryRef": "Bucket"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Funnel Stage Bucket"
+                    }
+                  },
+                  "Property": "BucketOrder"
+                }
+              },
+              "queryRef": "Sum(Funnel Stage Bucket.BucketOrder)",
+              "nativeQueryRef": "BucketOrder"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Funnel Stage Bucket"
+                    }
+                  },
+                  "Property": "Funnel Stage Bucket Value"
+                }
+              },
+              "queryRef": "Funnel Stage Bucket.Funnel Stage Bucket Value",
+              "nativeQueryRef": "Funnel Stage Bucket Value1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": { \"name\": \"dataset\" },\n\n  \"width\": \"container\",\n  \"height\": { \"step\": 50 },\n  \"padding\": { \"left\": 0, \"right\": 0, \"top\": 5, \"bottom\": 5 },\n\n  \"transform\": [\n    /* 1) Aggregate to one row per Stage + Bucket */\n    {\n      \"aggregate\": [\n        { \"op\": \"sum\", \"field\": \"Funnel Stage Bucket Value\", \"as\": \"Value\" }\n      ],\n      \"groupby\": [\"Stage\", \"StageOrder\", \"Bucket\", \"BucketOrder\"]\n    },\n\n    /* 2) Stage total */\n    {\n      \"joinaggregate\": [\n        { \"op\": \"sum\", \"field\": \"Value\", \"as\": \"StageTotal\" }\n      ],\n      \"groupby\": [\"Stage\"]\n    },\n\n    /* 3) Max stage total */\n    {\n      \"joinaggregate\": [\n        { \"op\": \"max\", \"field\": \"StageTotal\", \"as\": \"MaxStageTotal\" }\n      ]\n    },\n\n    /* 4) Left label space */\n    {\n      \"calculate\": \"datum.MaxStageTotal * 0.15\",\n      \"as\": \"LabelSpace\"\n    },\n\n    /* 5) Running end per stage (stacking) */\n    {\n      \"window\": [\n        { \"op\": \"sum\", \"field\": \"Value\", \"as\": \"RunningEnd\" }\n      ],\n      \"groupby\": [\"Stage\"],\n      \"sort\": [{ \"field\": \"BucketOrder\", \"order\": \"ascending\" }]\n    },\n\n    /* 6) Running start */\n    {\n      \"calculate\": \"datum.RunningEnd - datum.Value\",\n      \"as\": \"RunningStart\"\n    },\n\n    /* 6b) Segment position for rounded ends */\n    {\n      \"calculate\": \"datum.RunningStart == 0 ? ''first'' : (datum.RunningEnd == datum.StageTotal ? ''last'' : ''middle'')\",\n      \"as\": \"BucketPosition\"\n    },\n\n    /* 7) Funnel centering */\n    {\n      \"calculate\": \"(datum.MaxStageTotal - datum.StageTotal) / 2\",\n      \"as\": \"FunnelOffset\"\n    },\n\n    /* 8/9) Final ranged bar coordinates */\n    {\n      \"calculate\": \"datum.LabelSpace + datum.FunnelOffset + datum.RunningStart\",\n      \"as\": \"X0\"\n    },\n    {\n      \"calculate\": \"datum.LabelSpace + datum.FunnelOffset + datum.RunningEnd\",\n      \"as\": \"X1\"\n    },\n\n    // 9a) Add EXTRA WIDTH (visual only) for Same ACC Calls Total bar\n    {\n      \"calculate\": \"datum.Stage == ''Same ACC Calls'' && datum.Bucket == ''Total'' ? datum.MaxStageTotal * 0.06 : 0\", \"as\": \"ExtraWidth\"\n    },\n\n    // 9B) Visual start position\n    {\n      \"calculate\": \"datum.X0 - datum.ExtraWidth / 2\", \"as\": \"X0_viz\"\n    },\n\n    // 9C) Visual end position\n    {\n      \"calculate\": \"datum.X1 + datum.ExtraWidth / 2\", \"as\": \"X1_viz\"\n    },\n\n    // 9D) Center for labels inside widened bar (not used currently)\n    {\n      \"calculate\": \"(datum.X0_viz + datum.X1_viz) / 2\", \"as\": \"LabelX_viz\"\n    },\n\n    /* 10) Label center */\n    {\n      \"calculate\": \"(datum.X0 + datum.X1) / 2\",  \"as\": \"LabelX\"\n    },\n\n    /* 12) % of stage */\n    {\n      \"calculate\": \"datum.Value / datum.StageTotal\", \"as\": \"PctOfStage\"\n    },\n\n    /* --- Tooltip % logic (KEEP ONLY ONE PATH) --- */\n    /* PCC Sent total */\n    {\n      \"calculate\": \"datum.StageOrder == 1 && datum.Bucket == ''Total'' ? datum.Value : null\",\n      \"as\": \"PCCSentCandidate\"\n    },\n    {\n      \"joinaggregate\": [\n        { \"op\": \"max\", \"field\": \"PCCSentCandidate\", \"as\": \"PCCSentTotal\" }\n      ]\n    },\n\n    /* Calls Mapped total */\n    {\n      \"calculate\": \"datum.StageOrder == 2 && datum.Bucket == ''Total'' ? datum.Value : null\",\n      \"as\": \"CallsMappedCandidate\"\n    },\n    {\n      \"joinaggregate\": [\n        { \"op\": \"max\", \"field\": \"CallsMappedCandidate\", \"as\": \"CallsMappedTotal\" }\n      ]\n    },\n\n    /* Calls after PCC total */\n    {\n      \"calculate\": \"datum.StageOrder == 3 && datum.Bucket == ''Total'' ? datum.Value : null\",\n      \"as\": \"CallsafterPCCCandidate\"\n    },\n    {\n      \"joinaggregate\": [\n        { \"op\": \"max\", \"field\": \"CallsafterPCCCandidate\", \"as\": \"CallsAfterPCCTotal\" }\n      ]\n    },\n\n    /* Percent for tooltip */\n    {\n      \"calculate\": \"datum.Bucket == ''Total'' && datum.StageOrder == 2 && isValid(datum.PCCSentTotal) ? (datum.Value / datum.PCCSentTotal)\\n: datum.Bucket == ''Total'' && datum.StageOrder == 3 && isValid(datum.CallsMappedTotal) ? (datum.Value / datum.CallsMappedTotal)\\n: datum.Bucket == ''Total'' && datum.StageOrder == 5 && isValid(datum.CallsAfterPCCTotal) ? (datum.Value / datum.CallsAfterPCCTotal)\\n: datum.PctOfStage\",\n      \"as\": \"PctForTooltip\"\n    },\n\n    /* Base name for tooltip */\n    {\n      \"calculate\": \"datum.Bucket == ''Total'' && datum.StageOrder == 2 ? ''PCC Sent''\\n: datum.Bucket == ''Total'' && datum.StageOrder == 3 ? ''Calls Mapped''\\n: datum.Bucket == ''Total'' && datum.StageOrder == 5 ? ''Calls after PCC''\\n: datum.Stage\",\n      \"as\": \"PctBaseName\"\n    },\n\n    /* Final tooltip text */\n    {\n      \"calculate\": \"format(datum.PctForTooltip, ''.0%'') + '' of '' + datum.PctBaseName\",\n      \"as\": \"PctOfBaseText\"\n    },\n\n    /* Labels */\n    {\"calculate\": \"datum.Value >= 1e6 ? format(datum.Value / 1e6, ''.1f'') + ''M'' : datum.Value >= 1e3 ? format(datum.Value / 1e3, ''.1f'') + ''K''+''(''+ format(datum.PctForTooltip, ''.0%'')+'')'' : format(datum.Value, '',.0f'')\", \"as\": \"ValueLabel\"},\n    { \"calculate\": \"''('' + format(datum.PctForTooltip, ''.0%'') + '')''\", \"as\": \"ValuePCT\" },\n    { \"calculate\": \"datum.Value >= 1e3 ? format(datum.Value / 1e3, ''.1f'') + ''K'' : format(datum.Value, '',.0f'')\", \"as\": \"ValueText\" },\n    { \"calculate\": \"''('' + format(datum.PctOfStage, ''.0%'') + '')''\", \"as\": \"PctText\" }\n  ],\n\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"Stage\",\n      \"type\": \"nominal\",\n      \"sort\": { \"field\": \"StageTotal\", \"op\": \"max\", \"order\": \"descending\" },\n      \"axis\": null\n    }\n  },\n\n  \"layer\": [\n    /* LEFT STAGE LABELS (no extra transforms needed) */\n    {\n      \"transform\": [\n          { \"filter\": \"datum.BucketOrder == 1 || datum.BucketOrder == 0\" }\n        ],\n        \"mark\": {\n          \"type\": \"text\",\n          \"align\": \"left\",\n          \"baseline\": \"middle\",\n          \"font\": \"Segoe UI Semibold\",\n          \"fontWeight\": 800,\n          \"fontSize\": 15,\n          \"color\": \"black\"\n        },\n        \"encoding\": {\n          \"x\": { \"value\": 0 },\n          \"text\": { \"field\": \"Stage\" }\n        }\n    },\n\n    /* TOTAL BARS (rounded both) */\n    {\n      \"transform\": [{ \"filter\": \"datum.Bucket == ''Total''\" }],\n      \"mark\": { \"type\": \"bar\", \"cornerRadius\": 8, \"size\": 40 },\n      \"encoding\": {\n        \"x\": { \"field\": \"X0_viz\", \"type\": \"quantitative\", \"axis\": null },\n        \"x2\": { \"field\": \"X1_viz\" },\n        \"color\": {\n          \"field\": \"Bucket\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\"Total\", \"<24h\", \"<48h\", \"30d\"],\n            \"range\": [\"#003c71\", \"#00bed5\", \"#fcae00\", \"#009104\"]\n          }\n        },\n        \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfBaseText\", \"title\": \"% of previous/category\" }\n        ]\n      }\n    },\n\n    /* FIRST (rounded left) */\n    {\n      \"transform\": [{ \"filter\": \"datum.BucketPosition == ''first'' && datum.Bucket != ''Total''\" }],\n      \"mark\": { \"type\": \"bar\", \"cornerRadiusTopLeft\": 8, \"cornerRadiusBottomLeft\": 8, \"size\": 40 },\n      \"encoding\": {\n        \"x\": { \"field\": \"X0\", \"type\": \"quantitative\", \"axis\": null },\n        \"x2\": { \"field\": \"X1\" },\n        \"color\": {\n          \"field\": \"Bucket\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\"Total\", \"<24h\", \"<48h\", \"30d\"],\n            \"range\": [\"#003c71\", \"#00bed5\", \"#fcae00\", \"#009104\"]\n          }\n        },\n        \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Bucket\", \"title\": \"Bucket\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfStage\", \"title\": \"% of category\", \"format\": \".0%\" }\n        ]\n      }\n    },\n\n    /* MIDDLE (square) */\n    {\n      \"transform\": [{ \"filter\": \"datum.BucketPosition == ''middle''\" }],\n      \"mark\": { \"type\": \"bar\", \"cornerRadius\": 0, \"size\": 40 },\n      \"encoding\": {\n        \"x\": { \"field\": \"X0\", \"type\": \"quantitative\", \"axis\": null },\n        \"x2\": { \"field\": \"X1\" },\n        \"color\": {\n          \"field\": \"Bucket\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\"Total\", \"<24h\", \"<48h\", \"30d\"],\n            \"range\": [\"#003c71\", \"#00bed5\", \"#fcae00\", \"#009104\"]\n          }\n        },\n        \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Bucket\", \"title\": \"Bucket\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfStage\", \"title\": \"% of category\", \"format\": \".0%\" }\n        ]\n      }\n    },\n\n    /* LAST (rounded right) */\n    {\n      \"transform\": [{ \"filter\": \"datum.BucketPosition == ''last'' && datum.Bucket != ''Total''\" }],\n      \"mark\": { \"type\": \"bar\", \"cornerRadiusTopRight\": 8, \"cornerRadiusBottomRight\": 8, \"size\": 40 },\n      \"encoding\": {\n        \"x\": { \"field\": \"X0\", \"type\": \"quantitative\", \"axis\": null },\n        \"x2\": { \"field\": \"X1\" },\n        \"color\": {\n          \"field\": \"Bucket\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\"Total\", \"<24h\", \"<48h\", \"30d\"],\n            \"range\": [\"#003c71\", \"#00bed5\", \"#fcae00\", \"#009104\"]\n          }\n        },\n        \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Bucket\", \"title\": \"Bucket\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfStage\", \"title\": \"% of category\", \"format\": \".0%\" }\n        ]\n      }\n    },\n\n    /* TOTAL LABEL */\n    {\n      \"transform\": [{ \"filter\": \"datum.Bucket == ''Total''\" }],\n      \"mark\": {\n        \"type\": \"text\",\n        \"color\": \"white\",\n        \"font\": \"Segoe UI Semibold\",\n        \"fontWeight\": 700,\n        \"fontSize\": 13,\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"tooltip\": true\n      },\n      \"encoding\": {\n        \"x\": { \"field\": \"LabelX\", \"type\": \"quantitative\", \"axis\": null },\n        \"text\": { \"field\": \"ValueLabel\" },\n      \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfBaseText\", \"title\": \"% of previous/category\" }\n        ]\n      }\n    },\n\n    /* SEGMENT VALUE (bold) */\n    {\n      \"transform\": [{ \"filter\": \"datum.Bucket != ''Total''\" }],\n      \"mark\": {\n        \"type\": \"text\",\n        \"color\": \"white\",\n        \"font\": \"Segoe UI Semibold\",\n        \"fontWeight\": 700,\n        \"fontSize\": 12,\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"dy\": -7,\n        \"tooltip\": true\n      },\n      \"encoding\": {\n        \"x\": { \"field\": \"LabelX\", \"type\": \"quantitative\", \"axis\": null },\n        \"text\": { \"field\": \"ValueText\" },\n        \"opacity\": {\n          \"condition\": { \"test\": \"datum.PctOfStage < 0.15\", \"value\": 0 },\n          \"value\": 1\n        },\n        \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Bucket\", \"title\": \"Bucket\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfStage\", \"title\": \"% of category\", \"format\": \".0%\" }\n        ]\n      }\n    },\n\n    /* SEGMENT % (lighter) */\n    {\n      \"transform\": [{ \"filter\": \"datum.Bucket != ''Total''\" }],\n      \"mark\": {\n        \"type\": \"text\",\n        \"color\": \"white\",\n        \"font\": \"Segoe UI\",\n        \"fontWeight\": 700,\n        \"fontSize\": 12,\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"dy\": 8,\n        \"tooltip\": true\n      },\n      \"encoding\": {\n        \"x\": { \"field\": \"LabelX\", \"type\": \"quantitative\", \"axis\": null },\n        \"text\": { \"field\": \"PctText\" },\n        \"opacity\": {\n          \"condition\": { \"test\": \"datum.PctOfStage < 0.24\", \"value\": 0 },\n          \"value\": 0.85\n        },\n        \"tooltip\": [\n          { \"field\": \"Stage\", \"title\": \"Category\" },\n          { \"field\": \"Bucket\", \"title\": \"Bucket\" },\n          { \"field\": \"Value\", \"title\": \"Value\", \"format\": \",.0f\" },\n          { \"field\": \"PctOfStage\", \"title\": \"% of category\", \"format\": \".0%\" }\n        ]\n      }\n    }\n  ],\n\n  \"config\": {\n    \"legend\": { \"disable\": true },\n    \"view\": { \"stroke\": null },\n    \"axis\": { \"grid\": false }\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "301.3999996185303D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "653D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "previewScrollbars": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            },
+            "showViewportMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundPassThrough": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "debugTableRowsPerPage": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "display": [
+        {
+          "properties": {
+            "scrollEventThrottle": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "scrollbarOpacity": {
+              "expr": {
+                "Literal": {
+                  "Value": "27L"
+                }
+              }
+            },
+            "scrollbarRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'How the campaign data flows?'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,46 @@
+table %orNum
+	lineageTag: e4da60d6-1371-4439-af03-9b76fd4cbcc9
+
+	column Parameter
+		lineageTag: effcf9cb-49f2-4c66-9735-1fb90cd6bd92
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		lineageTag: f7ef0c29-af68-4ef6-8a9e-1f74d2d6508f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		formatString: 0
+		lineageTag: 7c6472f4-5bf6-4d3a-99b7-43e1d310bf94
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition %orNum = calculated
+		mode: import
+		source =
+				{
+				    ("% SameACC", NAMEOF('PCC_Aggregated'[%fIntr_24h_sameACC]), 0),
+				    ("Value SameACC", NAMEOF([Total_fIntr_sameACC24h]), 1)
+				}
+
+	annotation PBI_Id = 7814d8ba2b4b4e7b88e4a118658ae303
+

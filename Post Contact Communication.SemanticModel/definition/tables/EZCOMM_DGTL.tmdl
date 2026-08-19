@@ -1,0 +1,88 @@
+table EZCOMM_DGTL
+	lineageTag: 33e24d35-f615-4f88-a493-2d973917eb4c
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7414c5d4-706f-4931-a129-a725f955557b
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign
+		dataType: string
+		lineageTag: 1b76dddc-a5c5-4825-af05-e2c46b3e343f
+		summarizeBy: none
+		sourceColumn: campaign
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chnl
+		dataType: string
+		lineageTag: b2b4baa4-e239-4406-bcd3-8a83c5e1380a
+		summarizeBy: none
+		sourceColumn: chnl
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column prelogin_visits
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f3ceeaf-d0cb-432d-a7af-8a8895b2f568
+		summarizeBy: sum
+		sourceColumn: prelogin_visits
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column authenticated_visits
+		dataType: int64
+		formatString: 0
+		lineageTag: 02fcbbf1-e41e-4e4f-9377-7e86c8998bed
+		summarizeBy: sum
+		sourceColumn: authenticated_visits
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interaction_Type
+		dataType: string
+		lineageTag: 447409a5-bf03-4d27-ad5a-ba45ea3a989f
+		summarizeBy: none
+		sourceColumn: Interaction_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column digital_join_key
+		dataType: string
+		lineageTag: d4d2d809-2e91-499f-80d4-332f1163a396
+		summarizeBy: none
+		sourceColumn: digital_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EZCOMM_DGTL = m
+		mode: import
+		queryGroup: 'Campaign Data'
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/d55723910615631a", [Catalog="dev_onepaas_uhcx_datamart", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="dev_onepaas_uhcx_datamart",Kind="Database"]}[Data], "SELECT *,#(lf)CASE #(lf)    WHEN campaign ILIKE '%SMS%' THEN 'SMS'#(lf)    WHEN campaign ILIKE '%email%' THEN 'EMAIL'#(lf)    WHEN campaign ILIKE '%|em|%' THEN 'EMAIL'#(lf)    WHEN campaign ILIKE '%-em-%' THEN 'EMAIL'#(lf)    WHEN campaign ILIKE '%App Li%' THEN 'EMAIL'#(lf)    ELSE 'Other'#(lf)END as Interaction_Type#(lf)FROM  dev_onepaas_uhcx_datamart.usr_data_weavers_global.pcc_prelogin_auth_visits", null, [EnableFolding=true]),
+				    #"Added Custom" = Table.AddColumn(Source, "digital_join_key", each Text.Lower([campaign]&"_"&[Interaction_Type]))
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,49 @@
+table 'CTA measure'
+	lineageTag: 56f07b35-a05b-4d47-a7c3-f33914e14611
+
+	column 'CTA measure'
+		lineageTag: c62ab170-4d45-4411-9bdd-78d96661362c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'CTA measure Order'
+
+		relatedColumnDetails
+			groupByColumn: 'CTA measure Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CTA measure Fields'
+		lineageTag: ad0b1c6d-9e48-4616-b3bc-d9741885a082
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'CTA measure Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CTA measure Order'
+		formatString: 0
+		lineageTag: 7cd23daf-39a0-432c-ad89-6d579d94f1da
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CTA measure' = calculated
+		mode: import
+		source =
+				{
+				    ("Sends", NAMEOF('CTA_Agg'[m_sends]), 0),
+				    ("Clicks", NAMEOF('CTA_Agg'[m_clicks]), 1),
+				    ("Click-Thru Rate", NAMEOF('CTA_Agg'[m_click_thru_rate_ctr]), 2),
+				    ("CTA_Success", NAMEOF('CTA_Agg'[m_cta_success]), 3),
+				    ("Success Rate", NAMEOF('CTA_Agg'[m_cta_success_rate]), 4)
+				}
+
+	annotation PBI_Id = fb6333d6572145528e51f1c7dfd8bb98
+

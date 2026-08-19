@@ -1,0 +1,176 @@
+table 'Campaign CPL'
+	lineageTag: 6811b3cf-67d3-4bee-85d8-a55f93b3f0e7
+
+	column MONTH
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cca867f8-fcd9-4d7a-a5bd-9a6e1264e51d
+		summarizeBy: none
+		sourceColumn: MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURATED_LOB
+		dataType: string
+		lineageTag: a0d7896f-e9ce-46d5-8f85-36e5ed8e9efa
+		summarizeBy: none
+		sourceColumn: CURATED_LOB
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLATFORM
+		dataType: string
+		lineageTag: 569773d9-42fb-40af-b2a5-a6e79b182c3d
+		summarizeBy: none
+		sourceColumn: PLATFORM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN
+		dataType: string
+		lineageTag: 9de5a311-ccbd-4afa-ac79-8354a4dbc61e
+		summarizeBy: none
+		sourceColumn: CAMPAIGN
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_GROUP
+		dataType: string
+		lineageTag: e0d832ad-ee4a-46ba-9ce1-f64ad84b75aa
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC_LEVEL1
+		dataType: string
+		lineageTag: 87423ce3-be3f-4358-8230-2201a0c231a2
+		summarizeBy: none
+		sourceColumn: ACC_LEVEL1
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACC_LEVEL2
+		dataType: string
+		lineageTag: 9febce37-b39c-455d-bf29-afecc7a518e6
+		summarizeBy: none
+		sourceColumn: ACC_LEVEL2
+
+		annotation SummarizationSetBy = Automatic
+
+	column VISITS
+		dataType: double
+		lineageTag: 73e6a3ed-b1f1-4d14-b4f8-bbf40b1f8d07
+		summarizeBy: sum
+		sourceColumn: VISITS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MEMBERS
+		dataType: double
+		lineageTag: 8e39ba9e-121b-4300-9da5-db8179d2a4df
+		summarizeBy: sum
+		sourceColumn: MEMBERS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CPL_ACC_LEVEL1
+		dataType: string
+		lineageTag: 28430390-962d-4f11-be04-06c908659bc8
+		summarizeBy: none
+		sourceColumn: CPL_ACC_LEVEL1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPL
+		dataType: double
+		lineageTag: 487b159f-b4eb-4865-bea6-7012fb697c64
+		summarizeBy: sum
+		sourceColumn: CPL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROMOTERS
+		dataType: double
+		lineageTag: 1217c9ce-bb3c-4fd1-900c-3b7f9368db7b
+		summarizeBy: sum
+		sourceColumn: PROMOTERS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DETRACTORS
+		dataType: double
+		lineageTag: 18f028de-79d3-40bd-8ec4-40ab34de62c8
+		summarizeBy: sum
+		sourceColumn: DETRACTORS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PASSIVES
+		dataType: double
+		lineageTag: 100cf315-39ea-492f-8610-e1cdafebc197
+		summarizeBy: sum
+		sourceColumn: PASSIVES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISTRESS_CNT
+		dataType: double
+		lineageTag: 0ff8018c-365d-4a50-99b0-9177a5985d8c
+		summarizeBy: sum
+		sourceColumn: DISTRESS_CNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NON_DISTRESS_CNT
+		dataType: double
+		lineageTag: 616c1116-b4fd-43c9-b898-01d9f5670135
+		summarizeBy: sum
+		sourceColumn: NON_DISTRESS_CNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Campaign CPL' = m
+		mode: import
+		queryGroup: 'Campaign Data'
+		source =
+				let
+				    Source = Value.NativeQuery(
+				        Databricks.Catalogs(
+				            "adb-1871848004293461.1.azuredatabricks.net",
+				            "/sql/1.0/warehouses/d55723910615631a",
+				            [Catalog="dev_onepaas_uhcx_datamart", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]
+				        ){[Name="dev_onepaas_uhcx_datamart",Kind="Database"]}[Data],
+				        "SELECT * from dev_onepaas_uhcx_datamart.usr_data_weavers_global.campaign_digital_summary_agg",
+				        null,
+				        [EnableFolding=true]
+				    ),
+				    #"Trim Campaign Quotes" = Table.TransformColumns(
+				        Source,
+				        {{"CAMPAIGN", each Text.Middle(_, 1, Text.Length(_) - 2), type text}}
+				    )
+				in
+				    #"Trim Campaign Quotes"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

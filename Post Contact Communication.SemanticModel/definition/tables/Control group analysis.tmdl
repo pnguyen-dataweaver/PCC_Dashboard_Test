@@ -1,0 +1,144 @@
+table 'Control group analysis'
+	lineageTag: a5e50011-a5c0-49ef-a68d-db0b1b039284
+
+	measure '% Calls in 24h' = DIVIDE(SUM('Control group analysis'[total_callbacks_24h]),sum('Control group analysis'[member_count]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 2901afa3-0ff6-4737-bd8f-11eb78f2bd03
+
+	measure '% Calls in 48h' = DIVIDE(SUM('Control group analysis'[total_callbacks_48h]),sum('Control group analysis'[member_count]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 5f6c8338-d196-4e1c-9fa8-d973ea0bc002
+
+	measure '% Calls in 30d' = DIVIDE(SUM('Control group analysis'[total_callbacks_30d]),sum('Control group analysis'[member_count]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 8b6ce171-e324-4ee2-859e-39a1ec6585fb
+
+	measure '% Members 24h' = DIVIDE(SUM('Control group analysis'[distinct_members_callback_24h]),sum('Control group analysis'[member_count]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 0a108ecd-68af-46ae-8499-7af058a1100e
+
+	measure '% Members 48h' = DIVIDE(SUM('Control group analysis'[distinct_members_callback_48h]),sum('Control group analysis'[member_count]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 8f770461-5d2f-4fed-ab66-a77185e48bdd
+
+	measure '% Members 30d' = DIVIDE(SUM('Control group analysis'[distinct_members_callback_30d]),sum('Control group analysis'[member_count]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: a21d02b6-2d5a-40c1-848c-e17ae08f9a96
+
+	measure CallBacks_24h = SUM('Control group analysis'[total_callbacks_24h])
+		formatString: 0
+		lineageTag: 5051686d-a21c-4f1f-9ab3-2b848390414a
+
+	measure CallBacks_48h = SUM('Control group analysis'[total_callbacks_48h])
+		formatString: 0
+		lineageTag: 2d82c70d-aa51-4ed6-b629-42415174e713
+
+	measure CallBacks_30d = SUM('Control group analysis'[total_callbacks_30d])
+		formatString: 0
+		lineageTag: 9c5dbf93-09f0-4bfd-9c49-70297010bb42
+
+	column group_type
+		dataType: string
+		lineageTag: 3f323e67-750a-412c-bf7f-52250604f450
+		summarizeBy: none
+		sourceColumn: group_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 58696771-120f-42c7-9f62-5bbdd4f5d36c
+		summarizeBy: sum
+		sourceColumn: member_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_callbacks_24h
+		dataType: int64
+		formatString: 0
+		lineageTag: e8c51b23-1b72-4ea8-8a4e-69ad733b142b
+		summarizeBy: sum
+		sourceColumn: total_callbacks_24h
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_callbacks_48h
+		dataType: int64
+		formatString: 0
+		lineageTag: 28c662c7-f63b-4026-99c8-adbad49f46d9
+		summarizeBy: sum
+		sourceColumn: total_callbacks_48h
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_callbacks_30d
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cb3924c-8f27-4de6-ac1d-f6b6ace98d75
+		summarizeBy: sum
+		sourceColumn: total_callbacks_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOB
+		dataType: string
+		lineageTag: 3e29edc6-7e22-4028-bbc8-953d6985927a
+		summarizeBy: none
+		sourceColumn: LOB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: debc94de-4d4d-445c-be34-7fb6ad9ebd2a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column distinct_members_callback_24h
+		dataType: int64
+		formatString: 0
+		lineageTag: ca8445ba-a69e-486f-9f66-6eba7714438e
+		summarizeBy: sum
+		sourceColumn: distinct_members_callback_24h
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_members_callback_48h
+		dataType: int64
+		formatString: 0
+		lineageTag: 93c103f6-41b5-4f10-829c-55740bdbfbfe
+		summarizeBy: sum
+		sourceColumn: distinct_members_callback_48h
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_members_callback_30d
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ddf7e22-6515-45ae-81e4-803e0894bcf4
+		summarizeBy: sum
+		sourceColumn: distinct_members_callback_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Control group analysis' = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/404659da99975444", [Catalog="dev_onepaas_uhcx_datamart", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="dev_onepaas_uhcx_datamart",Kind="Database"]}[Data], "select * from dev_onepaas_uhcx_datamart.usr_data_weavers_global.pcc_control_group_comparison_all", null, [EnableFolding=true]),
+				    #"Added Custom" = Table.AddColumn(Source, "Date", each [month]&"01"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Date", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"month"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

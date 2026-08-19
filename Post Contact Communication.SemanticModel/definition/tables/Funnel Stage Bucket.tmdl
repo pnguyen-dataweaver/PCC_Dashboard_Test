@@ -1,0 +1,91 @@
+table 'Funnel Stage Bucket'
+	lineageTag: 1ba40099-c4e2-4aae-918b-fa3111b3a3e6
+
+	measure 'Funnel Stage Bucket Value' =
+			
+			VAR _stage  = SELECTEDVALUE ( 'Funnel Stage Bucket'[Stage] )
+			VAR _bucket = SELECTEDVALUE ( 'Funnel Stage Bucket'[Bucket] )
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    _stage = "PCC Sent"        && _bucket = "Total", [Total_PCC_Sent],
+			    _stage = "Calls Mapped"    && _bucket = "Total", [Campaign_on_Call],
+			    _stage = "Calls after PCC" && _bucket = "Total", [Total_mapped_First_int],
+			
+			    _stage = "Calls after PCC(Split)" && _bucket = "<24h", [Total_fIntr_24h],
+			    _stage = "Calls after PCC(Split)" && _bucket = "<48h", [Total_fIntr_48h],
+			    _stage = "Calls after PCC(Split)" && _bucket = "30d",  [Total_fIntr_30d],
+			
+			    _stage = "Same ACC Calls"  && _bucket = "Total", [Total_fIntr_sameACC],
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 4782fd01-9cd8-4850-985b-356905a04e81
+
+	column BucketOrder
+		formatString: 0
+		lineageTag: 737421ad-0540-4d08-a4c4-3ae4829e5807
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [BucketOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bucket
+		lineageTag: 296b2e2b-8fda-4f58-b236-85153a5aac2e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bucket]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StageOrder
+		formatString: 0
+		lineageTag: b9479349-845f-4ea9-be3a-0ae025388d53
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [StageOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		lineageTag: 442e1c88-47ba-490a-a138-02a05d75790e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevStage
+		lineageTag: 6e858dac-8e5f-4c8e-a6fe-5cea4ce1f215
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PrevStage]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Funnel Stage Bucket' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "StageOrder", INTEGER,
+				    "Stage", STRING,
+				    "PrevStage", STRING,
+				    "BucketOrder", INTEGER,
+				    "Bucket", STRING,
+				    {
+				        { 1, "PCC Sent",         BLANK(),        0, "Total" },
+				        { 2, "Calls Mapped",     "PCC Sent",     0, "Total" },
+				        { 3, "Calls after PCC",  "Calls Mapped", 0, "Total" },
+				
+				        { 4, "Calls after PCC(Split)",  "Calls Mapped", 1, "<24h" },
+				        { 4, "Calls after PCC(Split)",  "Calls Mapped", 2, "<48h" },
+				        { 4, "Calls after PCC(Split)",  "Calls Mapped", 3, "30d"  },
+				
+				        { 5, "Same ACC Calls",   "Calls after PCC", 0, "Total" }
+				    }
+				)
+
+	annotation PBI_Id = e5bdcd1615bd4960971cb99fee6a5e0b
+

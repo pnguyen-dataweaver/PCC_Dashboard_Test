@@ -1,0 +1,176 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "6de863e7dff8f23ef030",
+  "position": {
+    "x": 0,
+    "y": 1377.1428571428573,
+    "z": 4000,
+    "height": 122.85714285714286,
+    "width": 582.85714285714289,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "MonthYear"
+                }
+              },
+              "queryRef": "DimDate.MonthYear",
+              "nativeQueryRef": "Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "MonthYear"
+                }
+              },
+              "queryRef": "DimDate.MonthYear",
+              "nativeQueryRef": "Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CTA_Agg"
+                    }
+                  },
+                  "Property": "m_click_thru_rate_ctr"
+                }
+              },
+              "queryRef": "CTA_Agg.m_click_thru_rate_ctr",
+              "nativeQueryRef": "m_click_thru_rate_ctr"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CTA_Agg"
+                    }
+                  },
+                  "Property": "CTR %"
+                }
+              },
+              "queryRef": "CTA_Agg.CTR %",
+              "nativeQueryRef": "CTR %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CTA_Agg"
+                    }
+                  },
+                  "Property": "PoP CTR%"
+                }
+              },
+              "queryRef": "CTA_Agg.PoP CTR%",
+              "nativeQueryRef": "PoP CTR%"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CTA_Agg"
+                        }
+                      },
+                      "Property": "cta_success"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CTA_Agg.cta_success)",
+              "nativeQueryRef": "Sum of cta_success"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CTA_Agg"
+                    }
+                  },
+                  "Property": "PoP CTA Success%"
+                }
+              },
+              "queryRef": "CTA_Agg.PoP CTA Success%",
+              "nativeQueryRef": "PoP CTA Success%"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Period"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "index": 0,
+              "length": 1,
+              "sortDirection": "Descending"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "MonthYear"
+              }
+            },
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "MonthYear"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

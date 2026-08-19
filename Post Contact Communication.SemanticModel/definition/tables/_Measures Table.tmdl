@@ -1,0 +1,448 @@
+table '_Measures Table'
+	lineageTag: 315f33b0-aaa1-4b72-afb2-ecfeca5e0e8d
+
+	measure 'PoP% Calls' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Total Calls/Chat],DimDate[YTD_Flag]=1),[Total Calls/Chat])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Total Calls/Chat],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Total Calls/Chat],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Total Calls/Chat],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 4b476ef8-636f-4320-9325-4b5f140cc8dd
+
+		changedProperty = IsHidden
+
+	measure Total_PCC_Sent = SUM(PCC_Aggregated[Total_Distinct_PCC])
+		formatString: #,0
+		lineageTag: 9534c84e-b812-4457-a1ac-5a0d2af3b159
+
+		changedProperty = IsHidden
+
+	measure Total_Campaign_Sent = SUM(PCC_Aggregated[Total_PCC])
+		formatString: 0
+		lineageTag: fb55339a-ce57-4d52-9852-fd592169c2c5
+
+		changedProperty = IsHidden
+
+	measure Email_Cnt = [Emails] //+ Maestro[Maestro_Email]
+		formatString: 0
+		lineageTag: 550d2777-c916-4430-bf3b-e42edd437710
+
+		changedProperty = IsHidden
+
+	measure SMS_Cnt = [SMS] //+ Maestro[Maestro_SMS]
+		formatString: 0
+		lineageTag: 4d5a4678-f6f4-47ef-a445-5e853daa2651
+
+		changedProperty = IsHidden
+
+	measure Email_Campaign_Cnt = [Emails_Campaigns] //+ [Maestro_Email]
+		formatString: 0
+		lineageTag: 084c46e8-ca58-484b-a56b-4b582d15d125
+
+		changedProperty = IsHidden
+
+	measure SMS_Campaign_Cnt = [SMS_Campaigns] //+ Maestro[Maestro_SMS]
+		formatString: 0
+		lineageTag: f3bee223-5e34-4d4a-ba0c-b6854913745f
+
+		changedProperty = IsHidden
+
+	measure 'PoP% PCC_Tot' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Total_PCC_Sent],DimDate[YTD_Flag]=1),[Total_PCC_Sent])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Total_PCC_Sent],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Total_PCC_Sent],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Total_PCC_Sent],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP    //Value_LP = Value in Last Period, Value_CP = Value current period
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: a0963063-28a6-4d5b-ab2f-ae87ae689ad2
+
+		changedProperty = IsHidden
+
+	measure 'PoP% Campgn_Email' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Email_Campaign_Cnt],DimDate[YTD_Flag]=1),[Email_Campaign_Cnt])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Email_Campaign_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Email_Campaign_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Email_Campaign_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 1062a7ef-4757-4cf0-86fd-3ddf93b239ee
+
+		changedProperty = IsHidden
+
+	measure 'PoP% Campgn_Tot' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Total_Campaign_Sent],DimDate[YTD_Flag]=1),[Total_Campaign_Sent])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Total_Campaign_Sent],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Total_Campaign_Sent],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Total_Campaign_Sent],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP    //Value_LP = Value in Last Period, Value_CP = Value current period
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 3d6bed30-7113-443b-bf83-8799f88cfa0c
+
+		changedProperty = IsHidden
+
+	measure 'PoP% Email_Tot' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Email_Cnt],DimDate[YTD_Flag]=1),[Email_Cnt])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Email_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Email_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Email_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP    //Value_LP = Value in Last Period, Value_CP = Value current period
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 6db8a0e2-17b5-4eb9-928e-7a03c6cc5e6f
+
+		changedProperty = IsHidden
+
+	measure 'PoP% SMS_Tot' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([SMS_Cnt],DimDate[YTD_Flag]=1),[SMS_Cnt])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([SMS_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([SMS_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([SMS_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 95d3cb14-76c3-41b3-8100-efc1bac1b4ae
+
+		changedProperty = IsHidden
+
+	measure 'PoP% Campgn_SMS' = ```
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([SMS_Campaign_Cnt],DimDate[YTD_Flag]=1),[SMS_Campaign_Cnt])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([SMS_Campaign_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([SMS_Campaign_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([SMS_Campaign_Cnt],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", 
+			    IF(PoP>=0, UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+			```
+		lineageTag: f58e5f8c-4069-4c70-a2f2-8d82c76a1413
+
+		changedProperty = IsHidden
+
+	measure PoP_Label =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Return
+			SWITCH(TRUE(),
+			    PeriodOrder=0, "YoY Month",
+			    PeriodOrder=1, "YoY Qtr",
+			    PeriodOrder=2, "YoY YTD")
+		lineageTag: 8d2079ee-df56-45e8-8f23-cb7303fcfffd
+
+		changedProperty = IsHidden
+
+	measure 'PoP% CampaignCalls' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Campaign_on_Call],DimDate[YTD_Flag]=1),[Campaign_on_Call])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Campaign_on_Call],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Campaign_on_Call],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Campaign_on_Call],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 5b2f1f0f-90b2-418a-81c0-b72fb3ff2a63
+
+		changedProperty = IsHidden
+
+	measure Campaign_on_Call = SUM(PCC_Aggregated[mapped_interaction_wPCC]) //+ Maestro[Maestro_CampaignOnCall] //maetro appended in pcc_combined
+		lineageTag: bf113582-4be9-47f5-9d7e-1a8758214e39
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure %Call_with_Campaign =
+			FORMAT(DIVIDE([Campaign_on_Call],[Total Calls/Chat],0),"0.0%")
+			//"(" & format(DIVIDE([Campaign_on_Call],[Total_Calls],"NA"),"0.0%") & ")"
+		lineageTag: 006ba45c-8874-42a3-b681-c6a1c925dc0c
+
+		changedProperty = IsHidden
+
+	measure 'PoP% CampaignCalls%' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Call_with_Campaign],DimDate[YTD_Flag]=1),[Call_with_Campaign])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Call_with_Campaign],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Call_with_Campaign],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Call_with_Campaign],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 8be462cf-246c-413f-88b4-68d206aa1461
+
+		changedProperty = IsHidden
+
+	measure 'App Clicks' =
+			
+			var eni_cnt = CALCULATE(SUM(EZCOMM_DGTL[prelogin_visits]),EZCOMM_DGTL[chnl]="app")
+			RETURN
+			eni_cnt+[App Logins]
+		formatString: 0
+		lineageTag: 4ae027fe-b9b6-4176-964c-65e4e6a004bf
+
+		changedProperty = IsHidden
+
+	measure 'App Logins' =
+			
+			var eni_cnt = CALCULATE(SUM(EZCOMM_DGTL[authenticated_visits]),EZCOMM_DGTL[chnl]="app")
+			RETURN
+			eni_cnt
+		formatString: 0
+		lineageTag: 34b71fed-0c6d-4714-8e5d-fc4e72e9e50f
+
+		changedProperty = IsHidden
+
+	measure 'Web Clicks' =
+			
+			var eni_cnt = CALCULATE(SUM(EZCOMM_DGTL[prelogin_visits]),EZCOMM_DGTL[chnl]="web")
+			RETURN
+			eni_cnt + [Web logins]
+		formatString: 0
+		lineageTag: 164e11e0-5448-4c0e-b4ab-183bb1660ee7
+
+		changedProperty = IsHidden
+
+	measure 'Web logins' =
+			
+			var eni_cnt = CALCULATE(SUM(EZCOMM_DGTL[authenticated_visits]),EZCOMM_DGTL[chnl]="web")
+			RETURN
+			eni_cnt
+		formatString: 0
+		lineageTag: e603ca37-cc9c-4913-82ca-c720abdb2af0
+
+		changedProperty = IsHidden
+
+	measure Call_with_Campaign =
+			DIVIDE([Campaign_on_Call],SUM(Calls_Chat_DGA[CALLS_CNT]),0)
+			//"(" & format(DIVIDE([Campaign_on_Call],[Total_Calls],"NA"),"0.0%") & ")"
+		lineageTag: 284adafc-d45a-4b4e-a362-fc912d893292
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Email Link' = "mailto:claire.rettler@uhc.com"
+		lineageTag: 77be4c9d-71ec-408b-886b-abfb04ac7d7d
+
+		changedProperty = IsHidden
+
+	measure 'Clicks Combined' = [Web Clicks]+[App Clicks]
+		formatString: 0
+		lineageTag: abf5f8fd-39ef-4932-8158-79681e8f3d2f
+
+		changedProperty = IsHidden
+
+	measure 'Login Combined' = [Web logins]+[App Logins]
+		formatString: 0
+		lineageTag: 0fa82d9e-f881-4c93-8a95-1be93bb51665
+
+		changedProperty = IsHidden
+
+	measure Total_mapped_PCC = SUM(PCC_Aggregated[mapped_interaction_wPCC])
+		formatString: 0
+		lineageTag: 8735a760-5ceb-4f21-8c7b-3fbacecb284e
+
+		changedProperty = IsHidden
+
+	measure Total_mapped_First_int = SUM(PCC_Aggregated[mapped_F_Interaction_wPCC])
+		formatString: 0
+		lineageTag: cee03920-94a7-4191-91cc-80b3db3080a3
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_24h = SUM(PCC_Aggregated[First_Intr_in_24h])
+		formatString: 0
+		lineageTag: ce2a6152-b552-4115-a40c-420c935ef48a
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_48h = SUM(PCC_Aggregated[First_Intr_in_48h])
+		formatString: 0
+		lineageTag: 3fc538fd-c939-4e36-bd15-195c001e8aab
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_30d = SUM(PCC_Aggregated[First_Intr_in_30days])
+		formatString: 0
+		lineageTag: 4c72c3d0-4ecb-4908-b647-26d69fba2826
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_sameACC = SUM(PCC_Aggregated[fIntr_same_ACC])
+		formatString: 0
+		lineageTag: 6be79f7c-5a5c-40cb-b9a7-9e6f58aabbc3
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_sameACC24h = SUM(PCC_Aggregated[fIntr_same_ACC_24h])
+		formatString: 0
+		lineageTag: c95cb797-b9c1-459c-a2b9-8c8ffe1ec02d
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_sameACC48d = SUM(PCC_Aggregated[fIntr_same_ACC_48h])
+		formatString: 0
+		lineageTag: c5ce8ca2-2985-40a8-976a-fdb2d6e0331b
+
+		changedProperty = IsHidden
+
+	measure Total_fIntr_sameACC30d = [Total_fIntr_sameACC]-[Total_fIntr_sameACC24h]-[Total_fIntr_sameACC48d]
+		formatString: 0
+		lineageTag: d6f96971-f88e-4ea3-9bc2-510415e361f7
+
+		changedProperty = IsHidden
+
+	measure 48h_AGG = [Total_fIntr_24h]+[Total_fIntr_48h]
+		formatString: 0
+		lineageTag: 9cc6e8d7-0e4c-427d-8783-ccafa3345e97
+
+		changedProperty = IsHidden
+
+	measure 30d_AGG = [48h_AGG]+[Total_fIntr_30d]
+		formatString: 0
+		lineageTag: 79db052d-cb4e-491a-b2ae-f9e2e0782764
+
+		changedProperty = IsHidden
+
+	measure Total_PCC_LY = CALCULATE([Total_PCC_Sent], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: 0
+		lineageTag: 60b90ea8-182f-4b0d-866b-f14ddc1714e1
+
+	measure Last_Period_label =
+			
+			VAR _period = SELECTEDVALUE ( 'Period'[Period], "Month" )
+			VAR _selectedDate = MAX ( 'DimDate'[Date] )
+			RETURN
+			    SWITCH (
+			        _period,
+			        "Month",
+			            FORMAT ( EOMONTH ( _selectedDate, -1 ), "MMM yyyy" ),
+			        "Quarter",
+			            VAR _prevQuarterDate = EDATE ( _selectedDate, -3 )
+			            RETURN "Q" & ROUNDUP ( MONTH ( _prevQuarterDate ) / 3, 0 ) & " " & YEAR ( _prevQuarterDate ),
+			        "YTD",
+			            FORMAT ( EOMONTH ( _selectedDate, -12 ), "MMM yyyy" ),
+			        "YTD ",
+			            FORMAT ( EOMONTH ( _selectedDate, -1 ), "MMM yyyy" ),
+			        FORMAT ( EOMONTH ( _selectedDate, -1 ), "MMM yyyy" )
+			    )
+		lineageTag: c5d2ba06-cd90-4a65-b6e8-5400865be2e2
+
+	measure Total_Campaign_Sent_NonAgg = SUM(PCC_wCampaigns[Total_PCC])
+		formatString: 0
+		lineageTag: 658c2752-ec8c-4d40-ad88-0bf50415c792
+
+	measure 'PoP% Campgn_Tot_nonAgg' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Total_Campaign_Sent_NonAgg],DimDate[YTD_Flag]=1),[Total_Campaign_Sent_NonAgg])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Total_Campaign_Sent_NonAgg],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Total_Campaign_Sent_NonAgg],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Total_Campaign_Sent_NonAgg],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP    //Value_LP = Value in Last Period, Value_CP = Value current period
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		lineageTag: 8bf58512-ddee-405c-b8b8-22dbcc27582e
+
+	measure Total_Visits_CIDIG = SUM('Campaign CPL'[VISITS])*2
+		formatString: 0.0
+		displayFolder: CPL
+		lineageTag: df427520-16c4-4f8d-82e0-d389549edbe2
+
+	measure Total_CPL = SUM('Campaign CPL'[CPL])
+		formatString: 0.0
+		displayFolder: CPL
+		lineageTag: 79b258cf-56bf-4353-8e69-ab1004238fa4
+
+	measure 'PoP% Visits' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Total_Visits_CIDIG],DimDate[YTD_Flag]=1),[Total_Visits_CIDIG])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Total_Visits_CIDIG],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Total_Visits_CIDIG],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Total_Visits_CIDIG],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP    //Value_LP = Value in Last Period, Value_CP = Value current period
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		displayFolder: CPL
+		lineageTag: e4baaf6c-8e11-4ab4-8146-0ea7b59a1620
+
+	measure CPL_Rate = DIVIDE([Total_CPL], [Total_Visits])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CPL
+		lineageTag: c0e7d633-a8da-48cd-92cd-f9a068cacb4f
+
+	measure Total_Visits = SUM('Campaign CPL'[VISITS])
+		formatString: 0.0
+		displayFolder: CPL
+		lineageTag: 2bcbf5cc-579b-4114-8563-17f810412b5d
+
+	measure 'PoP% CPL' =
+			
+			var PeriodOrder = SELECTEDVALUE(Period[Period Order])
+			Var Value_CP = IF(PeriodOrder=2, CALCULATE([Total_CPL],DimDate[YTD_Flag]=1),[Total_CPL])
+			var Value_LP = SWITCH(TRUE(),
+			                PeriodOrder=0, CALCULATE([Total_CPL],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=1, CALCULATE([Total_CPL],SAMEPERIODLASTYEAR(DimDate[Date])),
+			                PeriodOrder=2, CALCULATE([Total_CPL],SAMEPERIODLASTYEAR(DimDate[Date])))
+			var PoP = (Value_CP-Value_LP)/Value_LP
+			Return
+			IF(ISERROR(PoP), "NA", IF(PoP>=0,UNICHAR(11165)&FORMAT(PoP,"0.0%"), UNICHAR(11167)&FORMAT(PoP,"0.0%")))
+		displayFolder: CPL
+		lineageTag: ffd2d63a-2cfe-4a07-a2fd-038515da16fd
+
+	column YoY
+		dataType: string
+		lineageTag: 035801c5-8225-411c-a817-0c84623a1802
+		summarizeBy: none
+		sourceColumn: YoY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Measures Table' = m
+		mode: import
+		queryGroup: Measures
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WisyPVIqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [YoY = _t])
+				in
+				    Source
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "fd674a780b6487a3a0ac",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "height": 37,
+    "width": 1450,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Top Slicers",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "846c594002a00aa23e60"
+}

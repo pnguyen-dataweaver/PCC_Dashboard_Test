@@ -1,0 +1,49 @@
+table 'Control group time filter'
+	lineageTag: 0e714710-bb6a-42f0-9503-9eb2558bc5d4
+
+	column Parameter
+		lineageTag: 6165d614-8465-4c88-9d75-956c5318bc30
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 68a263c8-9a47-4cea-a071-d6e0aa661d93
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: ca268b8f-e888-43bd-8a7d-bafe0456f6db
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Control group time filter' = calculated
+		mode: import
+		source =
+				{
+				    ("24h", NAMEOF('Control group analysis'[CallBacks_24h]), 0),
+				    ("48h", NAMEOF('Control group analysis'[CallBacks_48h]), 1),
+				    ("30d", NAMEOF('Control group analysis'[CallBacks_30d]), 2)
+				}
+
+	annotation PBI_Id = 707f4ef30a404547946fa723d30df413
+

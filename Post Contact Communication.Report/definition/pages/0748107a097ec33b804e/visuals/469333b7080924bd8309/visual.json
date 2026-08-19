@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "469333b7080924bd8309",
+  "position": {
+    "x": 0,
+    "y": 59.601412823407308,
+    "z": 3000,
+    "height": 73.905751901025056,
+    "width": 1280.238347446789,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What is a campaign?",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\t  "
+                  },
+                  {
+                    "value": "A campaign is the call or chat follow‑up topics requested by the member that are included in the email or SMS. For emails, this refers to the variable copy and CTAs dynamically inserted into the",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "black"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "     message body (up to six).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "black"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

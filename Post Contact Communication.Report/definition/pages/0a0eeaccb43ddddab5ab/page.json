@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "0a0eeaccb43ddddab5ab",
+  "displayName": "CTA",
+  "displayOption": "ActualSize",
+  "height": 1600,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e628e6bb671d4d743b6f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_campaigns"
+              }
+            },
+            "Property": "marketing_title"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "6f2eec24977e6593183e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Date_13M_window"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "7e004723427dd085aa99",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_campaigns"
+              }
+            },
+            "Property": "Aggregation Type"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim_campaigns",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Aggregation Type"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'CTA'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "fdc6dbf41c6ee2158216",
+      "type": "NoFilter"
+    },
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "6de863e7dff8f23ef030",
+      "type": "NoFilter"
+    },
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "6c45a2ec8242a6e2cb10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "b9b65426726a71d23ab8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "66c9d371a39ebf2618e3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "ac0eb8f8469d8d6f361d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "924ef796c8a7db1f2930",
+      "target": "4600209bcc8f4924d9cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "49a96e6d086fa61e9b1b",
+      "target": "2ef2dec1459f21db0549",
+      "type": "NoFilter"
+    },
+    {
+      "source": "49a96e6d086fa61e9b1b",
+      "target": "53819b97cc2c6c32176f",
+      "type": "NoFilter"
+    }
+  ]
+}

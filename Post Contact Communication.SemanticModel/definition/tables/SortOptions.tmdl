@@ -1,0 +1,48 @@
+table SortOptions
+	lineageTag: 1bdc55ca-9539-49d6-93b3-3973dff74483
+
+	column 'Sort Label'
+		lineageTag: 424261fe-3528-4c6e-ac6d-a03c9c0da6e9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort Label]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Key'
+		lineageTag: 3af8def4-ec12-4d8f-ba3b-2b3ab19aabcd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 3ce89f6e-c367-4b49-8968-230e1692f0b8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SortOptions = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Sort Label", STRING,
+				    "Sort Key", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"Total Campaigns",      "Total",        1},
+				        {"Campaigns Mapped",     "Mapped_Total", 2},
+				        {"Campaigns Mapped %",   "Mapped_%",     3},
+				        {"First Intr <24H",      "Intr_Total",   4},
+				        {"First Intr <24H %",    "Intr_%",       5}
+				    }
+				)
+
+	annotation PBI_Id = ae55b1a04eac4de2aec9c4803a5ef674
+

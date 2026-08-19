@@ -1,0 +1,78 @@
+table Calls_Chat_DGA
+	lineageTag: 1de0c6d6-1746-46c9-8dc7-ef5995a2cbd9
+
+	measure 'Total Calls/Chat' =
+			
+			var calls = SUM(Calls_Chat_DGA[Calls_CNT])
+			var chat = SUM(Calls_Chat_DGA[CHAT_CNT])
+			var tot = calls + chat
+			RETURN
+			SWITCH(SELECTEDVALUE('PCC_Channel'[Channel]),
+			"Call",calls,
+			"Chat", chat,
+			tot)
+		formatString: 0
+		lineageTag: a9f91428-03dc-4967-90cc-01b8e3dbb22b
+
+		changedProperty = IsHidden
+
+	column Date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 2dc381e6-5328-4a6d-9e11-b4394ae6efe2
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column LOB
+		dataType: string
+		lineageTag: 3c10cb0f-1163-4adf-b84c-9025f975a35a
+		summarizeBy: none
+		sourceColumn: LOB
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALLS_CNT
+		dataType: int64
+		formatString: 0
+		lineageTag: dab63a14-c7f1-461f-a107-08854b306b48
+		summarizeBy: sum
+		sourceColumn: CALLS_CNT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAT_CNT
+		dataType: int64
+		formatString: 0
+		lineageTag: e527d964-79e3-4eb7-862d-1268ce9390d9
+		summarizeBy: sum
+		sourceColumn: CHAT_CNT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calls_Chat_DGA = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-1871848004293461.1.azuredatabricks.net", "/sql/1.0/warehouses/404659da99975444", [Catalog="dev_onepaas_uhcx_datamart", Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name="dev_onepaas_uhcx_datamart",Kind="Database"]}[Data], "SELECT Date,#(lf)CASE #(lf)  WHEN left(LOB,3) = 'E&I' THEN 'E&I'#(lf)  WHEN left(LOB,3) = 'IFP' THEN 'IFP'#(lf)  WHEN left(LOB,3) = 'M&R' THEN 'M&R'#(lf)  WHEN LOB='C&S MDCD' THEN 'C&S Medicaid'#(lf)  ELSE LOB#(lf)END LOB,#(lf)CALLS_CNT, CHAT_CNT#(lf) from (#(lf)  SELECT concat(timeid,""01"") as Date, concat(LOB, ' ', Segment) LOB, uhc_calls as CALLS_CNT, chats as CHAT_CNT--, digitally_engaged_6_months_uhc as Digitally_Engaged#(lf)  FROM dev_onepaas_uhcx_datamart.usr_data_weavers_global.dga_metrics_sum_new #(lf)  WHERE timelvl=4 AND timeid >= 202501#(lf)  AND include_saferide = 'N'#(lf)  AND lob <> 'DSNP'#(lf)  AND ((lob IN ('E&I', 'IFP', 'M&R') AND segmentation = 'Line Of Business')#(lf)    OR (lob = 'C&S' AND segmentation = 'Plan Type')))", null, [EnableFolding=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
