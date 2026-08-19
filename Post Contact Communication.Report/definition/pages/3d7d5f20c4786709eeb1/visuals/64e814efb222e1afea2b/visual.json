@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "64e814efb222e1afea2b",
+  "position": {
+    "x": 1301.4285714285716,
+    "y": 1434.2857142857144,
+    "z": 5000,
+    "height": 365.71428571428572,
+    "width": 651.42857142857144,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PCC_wCampaigns"
+                    }
+                  },
+                  "Property": "campaign_type"
+                }
+              },
+              "queryRef": "PCC_wCampaigns.campaign_type",
+              "nativeQueryRef": "campaign_type"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PCC_wCampaigns"
+                        }
+                      },
+                      "Property": "Total_PCC"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PCC_wCampaigns.Total_PCC)",
+              "nativeQueryRef": "Sum of Total_PCC"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

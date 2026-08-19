@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "34bdc5f5aba559562002",
+  "position": {
+    "x": 0,
+    "y": 780,
+    "z": 3000,
+    "height": 424.28571428571433,
+    "width": 2100,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "lob"
+                }
+              },
+              "queryRef": "Dim_Campaigns.lob",
+              "nativeQueryRef": "lob"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "Interaction_Type"
+                }
+              },
+              "queryRef": "Dim_Campaigns.Interaction_Type",
+              "nativeQueryRef": "chnl",
+              "displayName": "chnl"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "Campaign_Type"
+                }
+              },
+              "queryRef": "Dim_Campaigns.Campaign_Type",
+              "nativeQueryRef": "Campaign_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "branch_campaign"
+                }
+              },
+              "queryRef": "Dim_Campaigns.branch_campaign",
+              "nativeQueryRef": "branch_campaign"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "branch_marketing_title"
+                }
+              },
+              "queryRef": "Dim_Campaigns.branch_marketing_title",
+              "nativeQueryRef": "branch_marketing_title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campaigns"
+                    }
+                  },
+                  "Property": "branch_join_key"
+                }
+              },
+              "queryRef": "Dim_Campaigns.branch_join_key",
+              "nativeQueryRef": "branch_join_key"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Campaigns"
+                  }
+                },
+                "Property": "Campaign_Type"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
